@@ -17,7 +17,7 @@ export function ReflectionList({ questions, notice }: { questions: string[]; not
                 type="button"
                 aria-pressed={checked}
                 onClick={() => setOn((current) => ({ ...current, [index]: !current[index] }))}
-                className={`flex w-full items-start gap-3 rounded-[1.2rem] px-4 py-3 text-left ring-1 transition ${checked ? "bg-[#24160f] ring-orange/60" : "bg-black/20 ring-white/10 hover:ring-gold/40"}`}
+                className={`flex w-full items-start gap-3 rounded-[1.2rem] px-4 py-3 text-left ring-1 transition ${checked ? "bg-panel ring-orange/60" : "bg-orange-50 ring-orange/15 hover:ring-gold/40"}`}
               >
                 <span
                   aria-hidden

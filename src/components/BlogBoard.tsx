@@ -100,7 +100,7 @@ export function BlogBoard({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={guide.searchPlaceholder}
-              className="w-full rounded-full border border-gold/30 bg-black/30 px-4 py-3 text-sm text-cream outline-none placeholder:text-muted"
+              className="w-full rounded-full border border-gold/30 bg-orange-50 px-4 py-3 text-sm text-cream outline-none placeholder:text-muted"
             />
           </label>
           <button
@@ -125,7 +125,7 @@ export function BlogBoard({
                 href={`/blog/${card.slug}`}
                 className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1 hover:ring-gold/50"
               >
-                <span className="relative block aspect-[16/9] overflow-hidden bg-[#120c09]">
+                <span className="relative block aspect-[16/9] overflow-hidden bg-panel">
                   <Image
                     src={card.image}
                     alt={card.alt}

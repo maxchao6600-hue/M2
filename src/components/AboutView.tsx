@@ -67,7 +67,7 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
                 <LocaleLink
                   locale={locale}
                   href={offer.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-[#100c09] ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-gold/50"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-orange/15 transition hover:-translate-y-0.5 hover:ring-gold/50"
                 >
                   <span className={`relative block overflow-hidden ${featured ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
                     <Image src={ABOUT_IMAGES[key]} alt={guide.alts[key]} fill sizes={featured ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"} className="object-cover transition duration-300 group-hover:scale-105" />
@@ -111,11 +111,11 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
             <div className="relative aspect-[16/9] overflow-hidden rounded-[1.6rem] ring-1 ring-gold/25">
               <Image src={ABOUT_IMAGES.platform} alt={guide.alts.platform} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-white/10">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-orange/15">
               <Image src={ABOUT_IMAGES.payments} alt={guide.alts.payments} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
           </div>
-          <ol className="divide-y divide-white/10 border-y border-white/10">
+          <ol className="divide-y divide-white/10 border-y border-orange/15">
             {guide.experience.map((item, index) => (
               <li key={item.href + item.title} className="py-4">
                 <div className="flex items-baseline gap-3">
@@ -152,7 +152,7 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">{guide.languagesLead}</p>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {guide.languages.map((language, index) => (
-            <li key={language.name} className={`rounded-[1.4rem] p-5 ring-1 ring-gold/25 ${index === 1 ? "bg-[#1a120c]" : index === 2 ? "bg-[#120e0b]" : "bg-[#0c0a09]"}`}>
+            <li key={language.name} className={`rounded-[1.4rem] p-5 ring-1 ring-gold/25 ${index === 1 ? "bg-panel" : index === 2 ? "bg-white" : "bg-white"}`}>
               <h3 className="font-display text-2xl text-cream">{language.name}</h3>
               <p className="mt-3 text-sm leading-7 text-muted">{language.text}</p>
             </li>
@@ -167,7 +167,7 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
         <div className="min-w-0">
           <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.supportTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-muted">{guide.supportLead}</p>
-          <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-5 divide-y divide-white/10 border-y border-orange/15">
             {guide.destinations.map((item) => (
               <li key={item.href} className="py-4">
                 <h3 className="text-base font-semibold text-cream">{item.title}</h3>
@@ -209,7 +209,7 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
 
       <section className="relative mt-16 min-h-80 overflow-hidden rounded-[1.8rem] sm:min-h-96">
         <Image src={ABOUT_IMAGES.cta} alt={guide.alts.cta} fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-black/68" />
+        <div className="absolute inset-0 bg-white/90" />
         <div className="relative flex min-h-80 flex-col justify-end px-5 py-8 sm:min-h-96 sm:px-10 sm:py-12">
           <h2 className="font-display max-w-xl text-3xl text-cream sm:text-5xl">{guide.ctaTitle}</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-cream/85">{guide.ctaLead}</p>
@@ -231,9 +231,9 @@ export function AboutView({ locale, dict, path }: { locale: Locale; dict: Dictio
 }
 
 function standardClass(index: number) {
-  if (index === 0) return "rounded-[1.4rem] border-l-4 border-orange bg-[#1a100c] p-5 md:col-span-2";
+  if (index === 0) return "rounded-[1.4rem] border-l-4 border-orange bg-panel p-5 md:col-span-2";
   if (index === 1) return "rounded-[1.4rem] border border-gold/40 bg-transparent p-5";
-  if (index === 2) return "rounded-[1.4rem] bg-[#24180f] p-5 ring-1 ring-orange/30";
+  if (index === 2) return "rounded-[1.4rem] bg-panel p-5 ring-1 ring-orange/30";
   if (index === 3) return "rounded-[1.4rem] p-5 ring-1 ring-cream/25";
-  return "rounded-[1.4rem] border-t-4 border-gold bg-[#100c09] p-5";
+  return "rounded-[1.4rem] border-t-4 border-gold bg-white p-5";
 }

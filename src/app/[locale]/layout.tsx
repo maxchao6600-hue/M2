@@ -21,7 +21,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#090807",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -93,7 +93,7 @@ export default async function LocaleLayout({
         >
           {dict.a11y.main}
         </a>
-        <Suspense fallback={<div className="h-16 border-b border-white/10 bg-[#100d0b]" />}>
+        <Suspense fallback={<div className="h-16 border-b border-orange/15 bg-white" />}>
           <Header
             locale={locale}
             nav={dict.nav}

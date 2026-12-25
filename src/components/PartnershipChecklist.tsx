@@ -15,7 +15,7 @@ export function PartnershipChecklist({ items }: { items: { title: string; text: 
               type="button"
               aria-pressed={checked}
               onClick={() => setOn((current) => ({ ...current, [index]: !current[index] }))}
-              className={`flex h-full w-full items-start gap-3 rounded-[1.4rem] p-4 text-left ring-1 transition ${checked ? "bg-[#2a160f] ring-orange/50" : "bg-black/25 ring-gold/25 hover:ring-gold/50"}`}
+              className={`flex h-full w-full items-start gap-3 rounded-[1.4rem] p-4 text-left ring-1 transition ${checked ? "bg-panel ring-orange/50" : "bg-orange-50 ring-gold/25 hover:ring-gold/50"}`}
             >
               <span
                 aria-hidden

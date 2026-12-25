@@ -74,13 +74,13 @@ function Highlight({
 
   if (campaign.slug === "rollex") {
     return (
-      <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-[#14100c]">
+      <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-white">
         {banner}
         <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
           {copy}
           <ul className="grid gap-2">
             {campaign.points.map((point) => (
-              <li key={point} className="rounded-2xl border border-gold/25 bg-black/30 px-4 py-3 text-sm text-gold-soft">
+              <li key={point} className="rounded-2xl border border-gold/25 bg-orange-50 px-4 py-3 text-sm text-gold-soft">
                 {point}
               </li>
             ))}
@@ -92,14 +92,14 @@ function Highlight({
 
   if (campaign.slug === "fachai") {
     return (
-      <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#2a120c,#120e0c)] p-4 sm:p-6">
+      <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)] p-4 sm:p-6">
         <div className="grid items-center gap-5 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="overflow-hidden rounded-3xl ring-1 ring-orange/40">{banner}</div>
           {copy}
         </div>
         <ul className="mt-5 grid grid-cols-3 gap-3">
           {tiles.map((tile) => (
-            <li key={tile.slug} className="overflow-hidden rounded-2xl bg-black/40">
+            <li key={tile.slug} className="overflow-hidden rounded-2xl bg-orange-50">
               <Image src={GAME_IMAGES[tile.slug]} alt={tile.name} width={240} height={320} className="h-28 w-full object-cover sm:h-40" />
             </li>
           ))}
@@ -109,7 +109,7 @@ function Highlight({
   }
 
   return (
-    <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 grid items-center gap-5 overflow-hidden rounded-[2rem] border border-gold/30 bg-[#1a120c] p-4 sm:p-6 lg:grid-cols-[0.85fr_1.15fr]">
+    <article id={`campaign-${campaign.slug}`} className="scroll-mt-28 grid items-center gap-5 overflow-hidden rounded-[2rem] border border-gold/30 bg-panel p-4 sm:p-6 lg:grid-cols-[0.85fr_1.15fr]">
       {copy}
       <div className="overflow-hidden rounded-3xl ring-1 ring-gold/40">{banner}</div>
     </article>
@@ -160,7 +160,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(620px_280px_at_92%_0%,rgba(216,58,18,0.5),transparent_62%),radial-gradient(420px_220px_at_0%_100%,rgba(240,193,75,0.2),transparent_55%),linear-gradient(165deg,#241109,#090807)] px-4 py-6 sm:px-8 sm:py-10">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(620px_280px_at_92%_0%,rgba(255,125,35,0.17),transparent_62%),radial-gradient(420px_220px_at_0%_100%,rgba(237,101,20,0.2),transparent_55%),linear-gradient(165deg,#ffebd9,#ffffff)] px-4 py-6 sm:px-8 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -169,7 +169,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
             <ul className="mt-5 flex flex-wrap gap-2">
               {guide.campaigns.map((campaign) => (
                 <li key={campaign.slug}>
-                  <a href={`#campaign-${campaign.slug}`} className="inline-flex rounded-full border border-gold/50 bg-black/30 px-3 py-1 text-xs font-semibold tracking-wide text-gold-soft">
+                  <a href={`#campaign-${campaign.slug}`} className="inline-flex rounded-full border border-gold/50 bg-orange-50 px-3 py-1 text-xs font-semibold tracking-wide text-gold-soft">
                     {campaign.title}
                   </a>
                 </li>
@@ -230,7 +230,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
         </div>
       </section>
 
-      <section id="terms" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[#14100c] p-5 sm:p-8">
+      <section id="terms" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-white p-5 sm:p-8">
         <div className="grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="min-w-0">
             <h2 className="font-display text-3xl text-cream">{guide.termsTitle}</h2>
@@ -241,7 +241,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {guide.terms.map((term, index) => (
-              <li key={term.title} className="rounded-2xl border border-gold/20 bg-black/25 p-4">
+              <li key={term.title} className="rounded-2xl border border-gold/20 bg-orange-50 p-4">
                 <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                   <path d={TERM_PATHS[index] ?? TERM_PATHS[0]} />
                 </svg>
@@ -253,7 +253,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
         </div>
       </section>
 
-      <section id="daily-rebate" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[linear-gradient(145deg,#ff8a3d,#d83a12_42%,#3a140c)]">
+      <section id="daily-rebate" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[linear-gradient(145deg,#cf4900,#d83a12_42%,#ac3500)]">
         <div className="grid items-center lg:grid-cols-[1.15fr_0.85fr]">
           <Banner src={BANNERS["daily-rebate"]} alt={guide.campaigns[1].imageAlt} />
           <div className="p-5 sm:p-7">
@@ -261,7 +261,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
             <p className="mt-2 text-sm leading-6 text-white/85">{guide.rebateLead}</p>
             <ul className="mt-5 grid gap-3">
               {guide.rebateFacts.map((fact) => (
-                <li key={fact.label} className="rounded-2xl bg-black/35 px-4 py-3">
+                <li key={fact.label} className="rounded-2xl bg-orange-50 px-4 py-3">
                   <p className="text-xs font-semibold tracking-[0.16em] text-gold-soft uppercase">{fact.label}</p>
                   <p className="mt-1 text-xl font-semibold text-white">{fact.value}</p>
                 </li>
@@ -289,7 +289,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
             </li>
           ))}
         </ul>
-        <div className="mt-6 grid items-center gap-5 overflow-hidden rounded-[2rem] bg-[#14100c] sm:grid-cols-[0.7fr_1.3fr]">
+        <div className="mt-6 grid items-center gap-5 overflow-hidden rounded-[2rem] bg-white sm:grid-cols-[0.7fr_1.3fr]">
           <Image src="/images/providers/fachai.webp" alt={guide.fishingTitle} width={360} height={480} className="mx-auto h-52 w-auto object-contain p-4" />
           <div className="p-5 sm:py-6 sm:pr-6">
             <h3 className="text-2xl font-semibold text-cream">{guide.fishingTitle}</h3>
@@ -323,7 +323,7 @@ export function PromotionView({ locale, dict, path }: { locale: Locale; dict: Di
         </ul>
       </section>
 
-      <section className="mt-16 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#2a120c,#090807)]">
+      <section className="mt-16 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)]">
         <div className="grid items-center lg:grid-cols-2">
           <div className="p-6 sm:p-8">
             <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.closeTitle}</h2>

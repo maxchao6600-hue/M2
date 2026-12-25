@@ -81,7 +81,7 @@ function HeaderMenu({
   const tutorialCurrent = TUTORIAL.some(([, href]) => isCurrent(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[rgba(240,193,75,0.18)] bg-[#100d0b]/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[rgba(237,101,20,0.18)] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:px-6">
         <LocaleLink locale={locale} href="/" className="shrink-0" onClick={closeMenus}>
           <Image
@@ -128,7 +128,7 @@ function HeaderMenu({
                     key={key}
                     locale={locale}
                     href={href}
-                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-white/5"
+                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-orange-100"
                     aria-current={isCurrent(href) ? "page" : undefined}
                     onClick={closeMenus}
                   >
@@ -159,7 +159,7 @@ function HeaderMenu({
                     key={key}
                     locale={locale}
                     href={href}
-                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-white/5"
+                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-orange-100"
                     aria-current={isCurrent(href) ? "page" : undefined}
                     onClick={closeMenus}
                   >
@@ -194,7 +194,7 @@ function HeaderMenu({
                     key={language.locale}
                     locale={language.locale}
                     href={stripLocale(pathname)}
-                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-white/5"
+                    className="block rounded-xl px-3 py-2 text-sm text-cream hover:bg-orange-100"
                     hrefLang={language.locale === "zh" ? "zh-Hans" : language.locale}
                     aria-current={language.locale === locale ? "true" : undefined}
                     onClick={closeMenus}
@@ -237,14 +237,14 @@ function HeaderMenu({
       </div>
 
       {open ? (
-        <div className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-[rgba(240,193,75,0.16)] bg-[#120e0c] px-4 py-4 lg:hidden">
+        <div className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-[rgba(237,101,20,0.16)] bg-white px-4 py-4 lg:hidden">
           <div className="grid gap-1">
             {MAIN.map(([key, href]) => (
               <LocaleLink
                 key={key}
                 locale={locale}
                 href={href}
-                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-white/5"
+                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-orange-100"
                 aria-current={isCurrent(href) ? "page" : undefined}
               >
                 {nav[key]}
@@ -258,7 +258,7 @@ function HeaderMenu({
                 key={key}
                 locale={locale}
                 href={href}
-                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-white/5"
+                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-orange-100"
                 aria-current={isCurrent(href) ? "page" : undefined}
               >
                 {nav[key]}
@@ -270,7 +270,7 @@ function HeaderMenu({
                 key={key}
                 locale={locale}
                 href={href}
-                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-white/5"
+                className="rounded-xl px-3 py-3 text-base text-cream hover:bg-orange-100"
                 aria-current={isCurrent(href) ? "page" : undefined}
               >
                 {nav[key]}
@@ -304,7 +304,7 @@ function HeaderMenu({
 
 function Dropdown({ children }: { children: ReactNode }) {
   return (
-    <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[rgba(240,193,75,0.2)] bg-[#1a1410] p-2 shadow-2xl">
+    <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[rgba(237,101,20,0.2)] bg-panel p-2 shadow-2xl">
       {children}
     </div>
   );

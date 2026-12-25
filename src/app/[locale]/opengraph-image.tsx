@@ -13,8 +13,8 @@ export default function OpenGraphImage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          background: "linear-gradient(120deg, #2a0e08 0%, #120c09 48%, #3a160c 100%)",
-          color: "#f7f1e8",
+          background: "linear-gradient(120deg, #fff3e8 0%, #ffffff 48%, #fff3e8 100%)",
+          color: "#30221c",
           padding: "72px",
         }}
       >
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
             </div>
           </div>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05 }}>M2 Casino</div>
-          <div style={{ marginTop: 18, fontSize: 28, color: "#ffe7a3" }}>
+          <div style={{ marginTop: 18, fontSize: 28, color: "#aa3900" }}>
             Slots · Live tables · Player guides
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function OpenGraphImage() {
             height: 360,
             borderRadius: 36,
             border: "8px solid #f0c14b",
-            background: "#1a0d08",
+            background: "#fff3e8",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",

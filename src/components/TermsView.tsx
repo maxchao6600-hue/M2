@@ -87,7 +87,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
         </div>
       </header>
 
-      <aside className="mt-6 border-l-4 border-orange bg-[#24160f] px-5 py-4">
+      <aside className="mt-6 border-l-4 border-orange bg-panel px-5 py-4">
         <p className="text-xs font-semibold tracking-[0.2em] text-orange uppercase">{guide.noticeLabel}</p>
         <p className="mt-2 text-base leading-7 text-cream">{guide.notice}</p>
       </aside>
@@ -114,7 +114,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-                <p className="mt-4 border border-gold bg-[#1a140c] px-4 py-3 text-sm font-semibold leading-6 text-gold">{guide.ageNotice}</p>
+                <p className="mt-4 border border-gold bg-panel px-4 py-3 text-sm font-semibold leading-6 text-gold">{guide.ageNotice}</p>
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-gold/25">
                 <Image src={visuals.eligibility} alt={guide.alts.eligibility} fill sizes="(max-width: 768px) 100vw, 13rem" className="object-cover" />
@@ -142,7 +142,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
             <h2 className="font-display text-3xl text-cream">{guide.useTitle}</h2>
             <p className="mt-4 text-[15px] leading-7 text-cream/90">{guide.useLead}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="border-t-2 border-gold bg-[#14110e] p-4">
+              <div className="border-t-2 border-gold bg-white p-4">
                 <h3 className="font-display text-xl text-gold">{guide.permittedTitle}</h3>
                 <ul className="mt-3 grid gap-2 text-sm leading-6 text-cream">
                   {guide.permitted.map((item) => (
@@ -150,7 +150,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
                   ))}
                 </ul>
               </div>
-              <div className="border-t-2 border-orange bg-[#1c120e] p-4">
+              <div className="border-t-2 border-orange bg-white p-4">
                 <h3 className="font-display text-xl text-orange">{guide.prohibitedTitle}</h3>
                 <ul className="mt-3 grid gap-2 text-sm leading-6 text-cream">
                   {guide.prohibitedUse.map((item) => (
@@ -181,7 +181,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
             <h2 className="font-display text-3xl text-cream">{guide.gamesTitle}</h2>
             <ol className="mt-4 grid gap-3">
               {guide.games.map((item, index) => (
-                <li key={item.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border border-gold/20 bg-[#120e0b] p-4">
+                <li key={item.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border border-gold/20 bg-white p-4">
                   <span className="font-display text-2xl text-gold">{String.fromCharCode(65 + index)}</span>
                   <span>
                     <span className="block font-semibold text-cream">{item.title}</span>
@@ -204,7 +204,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-                <p className="mt-4 bg-gold px-4 py-3 text-sm font-semibold leading-6 text-[#1a1208]">{guide.promoNotice}</p>
+                <p className="mt-4 bg-orange-100 px-4 py-3 text-sm font-semibold leading-6 text-[#1a1208]">{guide.promoNotice}</p>
               </div>
             </div>
           </section>
@@ -256,7 +256,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
             <h2 className="font-display text-3xl text-cream">{guide.bannedTitle}</h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {guide.banned.map((item) => (
-                <li key={item} className="border border-orange/30 bg-[#1a100c] px-4 py-3 text-sm leading-6 text-cream">
+                <li key={item} className="border border-orange/30 bg-panel px-4 py-3 text-sm leading-6 text-cream">
                   {item}
                 </li>
               ))}
@@ -306,7 +306,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
             <h2 className="font-display text-3xl text-cream">{guide.availabilityTitle}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {guide.availability.map((paragraph, index) => (
-                <p key={paragraph} className="bg-[#14110e] p-4 text-sm leading-6 text-cream">
+                <p key={paragraph} className="bg-white p-4 text-sm leading-6 text-cream">
                   <span className="mb-1 block font-display text-gold">{String(index + 1).padStart(2, "0")}</span>
                   {paragraph}
                 </p>
@@ -349,7 +349,7 @@ export function TermsView({ locale, dict, path }: { locale: Locale; dict: Dictio
             </div>
           </section>
 
-          <section id="proceed" className="scroll-mt-28 border border-gold bg-[#1a140c] p-5 sm:p-7">
+          <section id="proceed" className="scroll-mt-28 border border-gold bg-panel p-5 sm:p-7">
             <h2 className="font-display text-3xl text-gold-soft">{guide.closeTitle}</h2>
             <p className="mt-3 text-[15px] leading-7 text-cream">{guide.close}</p>
             <ul className="mt-4 flex flex-wrap gap-3">

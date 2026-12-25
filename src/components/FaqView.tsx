@@ -49,7 +49,7 @@ export function FaqView({ locale, dict, path }: { locale: Locale; dict: Dictiona
 
       <FaqBoard locale={locale} guide={guide} page={{ eyebrow: page.eyebrow, h1: page.h1, lead: page.lead }} />
 
-      <section className="mt-16 grid overflow-hidden rounded-[1.75rem] bg-[#0e0c0a] ring-1 ring-gold/30 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="mt-16 grid overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-gold/30 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="relative min-h-64 sm:min-h-80">
           <Image src={FAQ_IMAGES.help} alt={guide.alts.help} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
         </div>

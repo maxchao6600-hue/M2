@@ -61,7 +61,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(520px_240px_at_88%_12%,rgba(255,107,26,0.35),transparent_62%),radial-gradient(420px_220px_at_8%_90%,rgba(240,193,75,0.16),transparent_60%)] px-4 py-6 sm:px-8 sm:py-8">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(520px_240px_at_88%_12%,rgba(255,107,26,0.35),transparent_62%),radial-gradient(420px_220px_at_8%_90%,rgba(237,101,20,0.16),transparent_60%)] px-4 py-6 sm:px-8 sm:py-8">
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -69,7 +69,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
             <p className="mt-3 max-w-xl text-base leading-7 text-muted">{page.lead}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {guide.badges.map((badge) => (
-                <li key={badge} className="rounded-full border border-gold/50 bg-black/30 px-3 py-1 text-xs font-semibold tracking-wide text-gold-soft uppercase">
+                <li key={badge} className="rounded-full border border-gold/50 bg-orange-50 px-3 py-1 text-xs font-semibold tracking-wide text-gold-soft uppercase">
                   {badge}
                 </li>
               ))}
@@ -90,7 +90,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         </div>
       </section>
 
-      <section className="mt-14 grid items-center gap-8 overflow-hidden rounded-[2rem] bg-[#14100c] p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mt-14 grid items-center gap-8 overflow-hidden rounded-[2rem] bg-white p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
         <PhoneShot src={GAMES} alt={guide.gamesAlt} className="mx-auto w-full max-w-[260px]" />
         <div className="min-w-0">
           <h2 className="font-display text-3xl text-cream">{guide.androidTitle}</h2>
@@ -124,7 +124,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         </div>
       </section>
 
-      <section className="mt-8 rounded-[2rem] bg-[linear-gradient(180deg,rgba(255,107,26,0.12),transparent_40%),#100c0a] p-5 sm:p-8">
+      <section className="mt-8 rounded-[2rem] bg-[linear-gradient(180deg,rgba(255,107,26,0.12),transparent_40%),#ffffff] p-5 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <Monitor src={DESKTOP} alt={guide.desktopAlt} />
           <div className="min-w-0">
@@ -148,7 +148,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         <ol className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {guide.install.map((step, index) => (
             <li key={step.title} className="surface min-w-0 overflow-hidden rounded-3xl">
-              <div className="relative h-44 bg-black">
+              <div className="relative h-44 bg-orange-50">
                 <Image src={INSTALL_IMAGES[index]} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover object-top" />
               </div>
               <div className="p-4">
@@ -180,13 +180,13 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">{guide.liveLead}</p>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {LIVE.map((item) => (
-            <li key={item.name} className="overflow-hidden rounded-2xl bg-[#120e0c]">
+            <li key={item.name} className="overflow-hidden rounded-2xl bg-white">
               <Image src={item.src} alt={item.name} width={400} height={240} className="h-28 w-full object-cover" />
               <p className="px-3 py-2 text-sm font-semibold">{item.name}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-8 overflow-hidden rounded-[2rem] bg-[#14100c] sm:grid sm:grid-cols-[1.1fr_0.9fr]">
+        <div className="mt-8 overflow-hidden rounded-[2rem] bg-white sm:grid sm:grid-cols-[1.1fr_0.9fr]">
           <Image src="/images/promotions/fachai.webp" alt={guide.fishingTitle} width={960} height={420} className="h-52 w-full object-cover sm:h-full" />
           <div className="p-5">
             <h3 className="text-xl font-semibold">{guide.fishingTitle}</h3>
@@ -197,7 +197,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">{guide.providersLead}</p>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {PROVIDERS.slice(0, 12).map((provider) => (
-            <li key={provider.name} className="overflow-hidden rounded-2xl bg-[#120e0c]">
+            <li key={provider.name} className="overflow-hidden rounded-2xl bg-white">
               <Image src={provider.src} alt={provider.name} width={240} height={140} className="h-16 w-full object-cover" />
               <p className="truncate px-2 py-1.5 text-xs font-semibold">{provider.name}</p>
             </li>
@@ -227,7 +227,7 @@ export function DownloadView({ locale, dict, path }: { locale: Locale; dict: Dic
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted sm:text-base">{guide.troubleLead}</p>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {guide.troubles.map((item) => (
-            <li key={item.title} className="rounded-3xl border border-orange/30 bg-[#100c0a] p-5">
+            <li key={item.title} className="rounded-3xl border border-orange/30 bg-white p-5">
               <h3 className="text-lg font-semibold text-gold-soft">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
             </li>
@@ -277,7 +277,7 @@ function PhoneShot({
   crop?: boolean;
 }) {
   return (
-    <div className={`overflow-hidden rounded-[1.8rem] border-8 border-[#241910] bg-black shadow-[0_24px_50px_rgba(0,0,0,0.45)] ${className}`}>
+    <div className={`overflow-hidden rounded-[1.8rem] border-8 border-[#241910] bg-orange-50 shadow-[0_24px_50px_rgba(0,0,0,0.45)] ${className}`}>
       <Image
         src={src}
         alt={alt}
@@ -293,11 +293,11 @@ function PhoneShot({
 function Monitor({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="min-w-0">
-      <div className="overflow-hidden rounded-2xl border-8 border-[#241910] bg-black shadow-[0_24px_50px_rgba(0,0,0,0.45)]">
+      <div className="overflow-hidden rounded-2xl border-8 border-[#241910] bg-orange-50 shadow-[0_24px_50px_rgba(0,0,0,0.45)]">
         <Image src={src} alt={alt} width={1440} height={900} className="h-auto w-full" />
       </div>
-      <div className="mx-auto h-3 w-24 bg-[#241910]" />
-      <div className="mx-auto h-2 w-40 rounded-b-xl bg-[#3a2c22]" />
+      <div className="mx-auto h-3 w-24 bg-panel" />
+      <div className="mx-auto h-2 w-40 rounded-b-xl bg-white" />
     </div>
   );
 }

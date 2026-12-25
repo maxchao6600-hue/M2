@@ -16,7 +16,7 @@ export function PaymentIssues({
       {items.map((item, index) => {
         const expanded = open === index;
         return (
-          <div key={item.title} className="rounded-[1.4rem] bg-[#120c09] ring-1 ring-white/10">
+          <div key={item.title} className="rounded-[1.4rem] bg-panel ring-1 ring-orange/15">
             <h3>
               <button
                 type="button"

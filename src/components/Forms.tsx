@@ -210,7 +210,7 @@ export function RegisterForm({ forms, locale, title }: { forms: Forms; locale: L
         placeholder={forms.mobileHint}
         className="text-base"
       />
-      <div className="grid gap-2 rounded-2xl border border-white/10 bg-[#120e0c] p-3">
+      <div className="grid gap-2 rounded-2xl border border-orange/15 bg-white p-3">
         <Check id="register-age" label={forms.ageConfirm} name="age" error={errors.age} />
         <Check
           id="register-terms"
@@ -258,21 +258,21 @@ export function ContactForm({ forms, title }: { forms: Forms; title?: string }) 
 
   if (done) {
     return (
-      <div className="rounded-[1.6rem] border border-gold/30 bg-[#100c0a] p-6 text-sm leading-7 text-cream" role="status">
+      <div className="rounded-[1.6rem] border border-gold/30 bg-white p-6 text-sm leading-7 text-cream" role="status">
         {forms.contactSuccess}
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 rounded-[1.6rem] border border-gold/30 bg-[#100c0a] p-5 sm:p-7" noValidate>
+    <form onSubmit={onSubmit} className="grid gap-5 rounded-[1.6rem] border border-gold/30 bg-white p-5 sm:p-7" noValidate>
       {title ? <h2 className="font-display text-2xl text-cream">{title}</h2> : null}
       <Field id="contact-name" label={forms.name} name="name" error={errors.name} autoComplete="name" />
       <Field id="contact-username" label={forms.usernameOptional} name="username" autoComplete="username" />
       <Field id="contact-detail" label={forms.contactDetail} name="contact" error={errors.contact} autoComplete="email" />
       <label className="grid gap-1 text-sm" htmlFor="contact-topic">
         <span className="font-medium text-cream">{forms.topic}</span>
-        <select id="contact-topic" name="topic" className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.topics[0]}>
+        <select id="contact-topic" name="topic" className="rounded-xl border border-orange/15 bg-white px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.topics[0]}>
           {forms.topics.map((topic) => (
             <option key={topic}>{topic}</option>
           ))}
@@ -280,7 +280,7 @@ export function ContactForm({ forms, title }: { forms: Forms; title?: string }) 
       </label>
       <label className="grid gap-1 text-sm" htmlFor="contact-language">
         <span className="font-medium text-cream">{forms.preferredLanguage}</span>
-        <select id="contact-language" name="language" className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.languages[0]}>
+        <select id="contact-language" name="language" className="rounded-xl border border-orange/15 bg-white px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.languages[0]}>
           {forms.languages.map((language) => (
             <option key={language}>{language}</option>
           ))}
@@ -292,7 +292,7 @@ export function ContactForm({ forms, title }: { forms: Forms; title?: string }) 
           id="contact-message"
           name="message"
           rows={5}
-          className="min-h-32 rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40"
+          className="min-h-32 rounded-xl border border-orange/15 bg-white px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40"
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
         />
@@ -352,7 +352,7 @@ function Field({
           placeholder={placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
-          className={`w-full rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none placeholder:text-muted/70 focus:border-gold ${className}`}
+          className={`w-full rounded-xl border border-orange/15 bg-white px-3 py-3 text-cream outline-none placeholder:text-muted/70 focus:border-gold ${className}`}
         />
         {end ? <div className="absolute inset-y-0 right-3 flex items-center">{end}</div> : null}
       </div>

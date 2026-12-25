@@ -49,7 +49,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(216,58,18,0.36),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(240,193,75,0.16),transparent_55%),linear-gradient(165deg,#1a0d08,#090807)] px-4 py-6 sm:px-8 sm:py-10">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(255,125,35,0.17),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(237,101,20,0.16),transparent_55%),linear-gradient(165deg,#ffebd9,#ffffff)] px-4 py-6 sm:px-8 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -101,7 +101,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
           <span aria-hidden className="pointer-events-none absolute top-7 right-[12%] left-[12%] hidden h-px bg-gold/40 lg:block" />
           {guide.stages.map((stage, index) => (
             <li key={stage.title} className="surface relative rounded-[1.5rem] p-4">
-              <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#140e0a] ring-1 ring-gold/40">
+              <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-panel ring-1 ring-gold/40">
                 <StageMark index={index} />
               </span>
               <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-gold">{String(index + 1).padStart(2, "0")}</p>
@@ -125,7 +125,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {guide.prepare.map((item, index) => (
             <li key={item.title} className="surface rounded-[1.4rem] p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/30 ring-1 ring-orange/30">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 ring-1 ring-orange/30">
                 <PrepareMark index={index} />
               </span>
               <h3 className="mt-3 text-base font-semibold text-cream">{item.title}</h3>
@@ -139,7 +139,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
         <h2 className="font-display text-3xl text-cream">{guide.dutiesTitle}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7 text-muted">{guide.dutiesLead}</p>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#3a160c,#120c09)] ring-1 ring-orange/40">
+          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)] ring-1 ring-orange/40">
             <div className="relative h-40">
               <Image src={SHAREHOLDER_IMAGES.reporting} alt={guide.alts.reporting} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
             </div>
@@ -155,7 +155,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
               </ul>
             </div>
           </article>
-          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#2a2112,#100e0c)] ring-1 ring-gold/40">
+          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)] ring-1 ring-gold/40">
             <div className="p-5">
               <h3 className="font-display text-2xl text-cream">{guide.writingPanelTitle}</h3>
               <ul className="mt-4 grid gap-3">
@@ -166,13 +166,13 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-2xl border border-gold/40 bg-black/30 px-4 py-3 text-sm leading-6 text-gold-soft">{guide.writingNote}</p>
+              <p className="mt-4 rounded-2xl border border-gold/40 bg-orange-50 px-4 py-3 text-sm leading-6 text-gold-soft">{guide.writingNote}</p>
             </div>
           </article>
         </div>
       </section>
 
-      <section className="mt-16 overflow-hidden rounded-[2rem] border border-gold/40 bg-[#0c0a09] px-4 py-8 sm:px-8">
+      <section className="mt-16 overflow-hidden rounded-[2rem] border border-gold/40 bg-white px-4 py-8 sm:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.4rem] ring-1 ring-gold/30">
             <Image src={SHAREHOLDER_IMAGES.agreement} alt={guide.alts.agreement} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
@@ -182,7 +182,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
             <p className="mt-3 text-sm leading-7 text-muted">{guide.termsLead}</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {guide.termsPoints.map((point) => (
-                <li key={point.title} className="rounded-2xl border border-gold/25 bg-black/30 p-4">
+                <li key={point.title} className="rounded-2xl border border-gold/25 bg-orange-50 p-4">
                   <h3 className="text-base font-semibold text-gold-soft">{point.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{point.text}</p>
                 </li>
@@ -215,7 +215,7 @@ export function ShareholderView({ locale, dict, path }: { locale: Locale; dict: 
           {guide.related.map((item, index) => (
             <li key={item.href} className="min-w-0">
               <LocaleLink locale={locale} href={item.href} className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1">
-                <span className="relative block aspect-[4/3] bg-[#120c09]">
+                <span className="relative block aspect-[4/3] bg-panel">
                   <Image src={RELATED_ART[index]} alt={relatedAlt[index]} fill sizes="(max-width: 768px) 100vw, 30vw" className="object-cover" />
                 </span>
                 <span className="flex flex-1 flex-col p-4">

@@ -54,7 +54,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(216,58,18,0.42),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(240,193,75,0.16),transparent_55%),linear-gradient(165deg,#1a0d08,#090807)] px-4 py-6 sm:px-8 sm:py-10">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(255,125,35,0.17),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(237,101,20,0.16),transparent_55%),linear-gradient(165deg,#ffebd9,#ffffff)] px-4 py-6 sm:px-8 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -82,7 +82,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
           {guide.nav.map((item, index) => (
             <li key={item.id} className="min-w-0">
               <a href={`#${item.id}`} className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1">
-                <span className={`relative block bg-[#120c09] ${index === 2 ? "order-2 aspect-[16/9]" : "aspect-[4/3]"}`}>
+                <span className={`relative block bg-panel ${index === 2 ? "order-2 aspect-[16/9]" : "aspect-[4/3]"}`}>
                   <Image src={NAV_ART[item.id]} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
                 </span>
                 <span className="p-4">
@@ -130,7 +130,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
         <ol className="mt-6 grid gap-4">
           {guide.topupSteps.map((step, index) => (
             <li key={step.title} className="surface grid items-center gap-4 rounded-[1.6rem] p-4 sm:grid-cols-[6.5rem_1fr]">
-              <span className={`flex h-24 items-center justify-center rounded-2xl bg-black/30 ring-1 ring-gold/25 ${index % 2 ? "sm:order-2" : ""}`}>
+              <span className={`flex h-24 items-center justify-center rounded-2xl bg-orange-50 ring-1 ring-gold/25 ${index % 2 ? "sm:order-2" : ""}`}>
                 <StepGlyph index={index} />
               </span>
               <div className="min-w-0">
@@ -152,8 +152,8 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
           </div>
           <ol className="grid gap-3 border-l border-gold/40 pl-4">
             {guide.withdrawSteps.map((step, index) => (
-              <li key={step.title} className="relative grid min-w-0 grid-cols-[3.25rem_1fr] items-center gap-3 rounded-2xl bg-black/20 px-3 py-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a120c] ring-1 ring-gold/30">
+              <li key={step.title} className="relative grid min-w-0 grid-cols-[3.25rem_1fr] items-center gap-3 rounded-2xl bg-orange-50 px-3 py-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-panel ring-1 ring-gold/30">
                   <WithdrawGlyph index={index} />
                 </span>
                 <div className="min-w-0">
@@ -165,14 +165,14 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
             ))}
           </ol>
         </div>
-        <p className="mt-4 rounded-[1.6rem] border border-gold/50 bg-[#140e0a] px-5 py-4 text-sm leading-6 text-gold-soft">{guide.withdrawReminder}</p>
+        <p className="mt-4 rounded-[1.6rem] border border-gold/50 bg-panel px-5 py-4 text-sm leading-6 text-gold-soft">{guide.withdrawReminder}</p>
       </section>
 
       <section className="mt-16">
         <h2 className="font-display text-3xl text-cream">{guide.compareTitle}</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{guide.compareLead}</p>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#3a160c,#120c09)] ring-1 ring-orange/40">
+          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)] ring-1 ring-orange/40">
             <div className="relative h-36">
               <Image src={CASHIER_IMAGES.topup} alt="" fill sizes="50vw" className="object-cover opacity-80" />
             </div>
@@ -186,7 +186,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
               </dl>
             </div>
           </article>
-          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#2a2112,#100e0c)] ring-1 ring-gold/40">
+          <article className="overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)] ring-1 ring-gold/40">
             <div className="relative h-36">
               <Image src={CASHIER_IMAGES.withdraw} alt="" fill sizes="50vw" className="object-cover opacity-80" />
             </div>
@@ -203,7 +203,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
         </div>
       </section>
 
-      <section id="security" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] border border-gold/40 bg-[#0c0a09] px-4 py-8 sm:px-8">
+      <section id="security" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] border border-gold/40 bg-white px-4 py-8 sm:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.4rem] ring-1 ring-gold/30">
             <Image src={CASHIER_IMAGES.security} alt={guide.alts.security} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
@@ -213,7 +213,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
             <p className="mt-3 text-sm leading-7 text-muted">{guide.securityLead}</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {guide.securityPoints.map((point) => (
-                <li key={point.title} className="rounded-2xl border border-gold/25 bg-black/30 p-4">
+                <li key={point.title} className="rounded-2xl border border-gold/25 bg-orange-50 p-4">
                   <h3 className="text-base font-semibold text-gold-soft">{point.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{point.text}</p>
                 </li>
@@ -236,7 +236,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {guide.issues.map((issue, index) => (
             <li key={issue.title} className="surface rounded-[1.4rem] p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/30 ring-1 ring-orange/30">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 ring-1 ring-orange/30">
                 <IssueGlyph index={index} />
               </span>
               <h3 className="mt-3 text-base font-semibold text-cream">{issue.title}</h3>
@@ -261,7 +261,7 @@ export function CashierView({ locale, dict, path }: { locale: Locale; dict: Dict
           {guide.related.map((item, index) => (
             <li key={item.href} className="min-w-0">
               <LocaleLink locale={locale} href={item.href} className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1">
-                <span className="relative block aspect-[4/3] bg-[#120c09]">
+                <span className="relative block aspect-[4/3] bg-panel">
                   <Image src={relatedArt[index]} alt={relatedAlt[index]} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
                 </span>
                 <span className="flex flex-1 flex-col p-4">

@@ -65,7 +65,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
         </p>
       </header>
 
-      <nav aria-label={guide.tocTitle} className="mt-8 rounded-[1.4rem] border border-gold/25 bg-[#120e0b] p-5">
+      <nav aria-label={guide.tocTitle} className="mt-8 rounded-[1.4rem] border border-gold/25 bg-white p-5">
         <h2 className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">{guide.tocTitle}</h2>
         <ol className="mt-3 grid gap-2 sm:grid-cols-2">
           {guide.toc.map((item, index) => (
@@ -83,7 +83,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
         <h2 className="font-display text-3xl text-cream">{guide.overviewTitle}</h2>
         <ol className="mt-5 grid gap-4">
           {guide.overview.map((item, index) => (
-            <li key={item.title} className="grid gap-1 border-t border-white/10 pt-4 sm:grid-cols-[7rem_1fr]">
+            <li key={item.title} className="grid gap-1 border-t border-orange/15 pt-4 sm:grid-cols-[7rem_1fr]">
               <p className="font-display text-sm text-orange">{String(index + 1).padStart(2, "0")}</p>
               <div>
                 <h3 className="text-lg font-semibold text-cream">{item.title}</h3>
@@ -100,7 +100,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
             <h2 className="font-display text-3xl text-cream">{guide.collectTitle}</h2>
             <p className="mt-3 text-sm leading-7 text-muted">{guide.collectLead}</p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-orange/15">
             <Image src={PRIVACY_IMAGES.data} alt="" fill sizes="16rem" className="object-cover" />
           </div>
         </div>
@@ -125,7 +125,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
       <section id="cookies" className="mt-12 scroll-mt-28">
         <h2 className="font-display text-3xl text-cream">{guide.cookiesTitle}</h2>
         <div className="mt-4 grid items-start gap-6 lg:grid-cols-[14rem_1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-orange/15">
             <Image src={PRIVACY_IMAGES.cookies} alt="" fill sizes="14rem" className="object-cover" />
           </div>
           <div className="min-w-0">
@@ -143,7 +143,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
         <h2 className="font-display text-3xl text-cream">{guide.thirdTitle}</h2>
         <ul className="mt-5 grid gap-4">
           {guide.third.map((item) => (
-            <li key={item.title} className="border-t border-white/10 pt-4">
+            <li key={item.title} className="border-t border-orange/15 pt-4">
               <h3 className="text-base font-semibold text-cream">{item.title}</h3>
               <p className="mt-1 text-sm leading-7 text-muted">{item.text}</p>
             </li>
@@ -160,13 +160,13 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
             </li>
           ))}
         </ul>
-        <p className="mt-4 rounded-2xl bg-[#1a120c] p-4 text-sm leading-7 text-cream/90 ring-1 ring-gold/20">{guide.shareNote}</p>
+        <p className="mt-4 rounded-2xl bg-panel p-4 text-sm leading-7 text-cream/90 ring-1 ring-gold/20">{guide.shareNote}</p>
       </section>
 
       <section id="retention" className="mt-12 scroll-mt-28">
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_15rem]">
           <h2 className="font-display text-3xl text-cream">{guide.retentionTitle}</h2>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-orange/15">
             <Image src={PRIVACY_IMAGES.retention} alt="" fill sizes="15rem" className="object-cover" />
           </div>
         </div>
@@ -183,7 +183,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
       <section id="security" className="mt-12 scroll-mt-28">
         <h2 className="font-display text-3xl text-cream">{guide.securityTitle}</h2>
         <div className="mt-4 grid items-start gap-6 lg:grid-cols-[15rem_1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-orange/15">
             <Image src={PRIVACY_IMAGES.security} alt="" fill sizes="15rem" className="object-cover" />
           </div>
           <div className="min-w-0">
@@ -194,7 +194,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
             ))}
           </div>
         </div>
-        <p className="mt-5 border-l-2 border-orange bg-[#1a100c] px-4 py-3 text-sm leading-7 text-cream">{guide.safetyNotice}</p>
+        <p className="mt-5 border-l-2 border-orange bg-panel px-4 py-3 text-sm leading-7 text-cream">{guide.safetyNotice}</p>
       </section>
 
       <section id="rights" className="mt-12 scroll-mt-28">
@@ -209,7 +209,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
               ))}
             </ul>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-orange/15">
             <Image src={PRIVACY_IMAGES.rights} alt="" fill sizes="15rem" className="object-cover" />
           </div>
         </div>
@@ -269,7 +269,7 @@ export function PrivacyView({ locale, dict, path }: { locale: Locale; dict: Dict
         </div>
       </section>
 
-      <section className="mt-12 border-t border-white/10 pt-6">
+      <section className="mt-12 border-t border-orange/15 pt-6">
         <h2 className="text-lg font-semibold text-cream">{guide.relatedTitle}</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-3">
           {guide.related.map((item, index) => (

@@ -36,7 +36,7 @@ export function GameCarousel({ games, images, label, prevLabel, nextLabel }: Pro
         className="game-rail flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth focus-visible:outline-gold">
         {games.map((game) => (
           <li key={game.slug} className="surface group w-40 snap-start sm:w-44 shrink-0 overflow-hidden rounded-3xl">
-            <div className="flex h-56 items-center justify-center overflow-hidden bg-[#1a100c]">
+            <div className="flex h-56 items-center justify-center overflow-hidden bg-panel">
               <Image
                 src={images[game.slug]}
                 alt=""

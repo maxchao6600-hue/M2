@@ -53,7 +53,7 @@ export function AgentView({ locale, dict, path }: { locale: Locale; dict: Dictio
       </nav>
 
       <section className="mt-5 grid items-stretch gap-4 lg:grid-cols-[0.82fr_1.18fr]">
-        <div className="flex min-w-0 flex-col justify-center rounded-[2rem] bg-[#120c09] px-5 py-7 ring-1 ring-gold/25 sm:px-8 sm:py-10">
+        <div className="flex min-w-0 flex-col justify-center rounded-[2rem] bg-panel px-5 py-7 ring-1 ring-gold/25 sm:px-8 sm:py-10">
           <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
           <h1 className="font-display mt-2 break-words text-4xl leading-tight text-cream sm:text-5xl">{page.h1}</h1>
           <p className="mt-3 max-w-xl text-base leading-7 text-muted">{page.lead}</p>
@@ -95,7 +95,7 @@ export function AgentView({ locale, dict, path }: { locale: Locale; dict: Dictio
         <ol className="relative mt-5 flex flex-col gap-6 xl:grid xl:grid-cols-4 xl:gap-5">
           {guide.stages.map((stage, index) => (
             <li key={stage.title} className="relative border-l border-gold/40 pl-5 xl:border-l-0 xl:pl-0">
-              <span className="absolute top-4 -left-[0.45rem] h-3.5 w-3.5 rounded-full bg-orange ring-4 ring-[#090807] xl:hidden" aria-hidden />
+              <span className="absolute top-4 -left-[0.45rem] h-3.5 w-3.5 rounded-full bg-orange ring-4 ring-white xl:hidden" aria-hidden />
               <div className="relative aspect-[16/9] overflow-hidden rounded-[1.4rem] ring-1 ring-gold/25 xl:aspect-[4/3]">
                 <Image src={STAGE_IMAGES[index]} alt={stageAlts[index]} fill sizes="(max-width: 1280px) 100vw, 22vw" className="object-cover" />
               </div>
@@ -136,14 +136,14 @@ export function AgentView({ locale, dict, path }: { locale: Locale; dict: Dictio
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.6rem] ring-1 ring-gold/30">
             <Image src={AGENT_IMAGES.standards} alt={guide.alts.standards} fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover" />
           </div>
-          <div className="min-w-0 rounded-[1.5rem] border border-gold/30 bg-[#0c0a09] p-5 sm:p-6">
+          <div className="min-w-0 rounded-[1.5rem] border border-gold/30 bg-white p-5 sm:p-6">
             <h3 className="text-xl font-semibold text-gold-soft">{guide.standards[0]?.title}</h3>
             <p className="mt-3 text-sm leading-7 text-muted">{guide.standards[0]?.text}</p>
           </div>
         </div>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {guide.standards.slice(1).map((item) => (
-            <li key={item.title} className="rounded-2xl border border-gold/25 bg-black/30 p-4">
+            <li key={item.title} className="rounded-2xl border border-gold/25 bg-orange-50 p-4">
               <h3 className="text-base font-semibold text-gold-soft">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
             </li>
@@ -151,12 +151,12 @@ export function AgentView({ locale, dict, path }: { locale: Locale; dict: Dictio
         </ul>
       </section>
 
-      <section className="mt-12 rounded-[2rem] border border-gold/35 bg-[#0c0a09] px-4 py-7 sm:px-7">
+      <section className="mt-12 rounded-[2rem] border border-gold/35 bg-white px-4 py-7 sm:px-7">
         <div className="border-l-2 border-orange pl-4">
           <h2 className="font-display text-3xl text-cream">{guide.faqTitle}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{guide.faqLead}</p>
         </div>
-        <div className="mt-5 rounded-[1.4rem] bg-black/40 p-3 ring-1 ring-gold/20 sm:p-5">
+        <div className="mt-5 rounded-[1.4rem] bg-orange-50 p-3 ring-1 ring-gold/20 sm:p-5">
           <FaqList items={guide.faqs} />
         </div>
       </section>
@@ -165,7 +165,7 @@ export function AgentView({ locale, dict, path }: { locale: Locale; dict: Dictio
         <div className="absolute inset-0">
           <Image src={AGENT_IMAGES.cta} alt={guide.alts.cta} fill sizes="100vw" className="object-cover" />
         </div>
-        <div className="absolute inset-0 bg-black/72" />
+        <div className="absolute inset-0 bg-white/90" />
         <div className="relative max-w-2xl px-5 py-14 sm:px-10 sm:py-16">
           <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.ctaTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-cream/85">{guide.ctaLead}</p>

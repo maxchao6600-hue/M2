@@ -55,7 +55,7 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(216,58,18,0.48),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(240,193,75,0.18),transparent_55%),linear-gradient(165deg,#1a0d08,#090807)] px-4 py-6 sm:px-8 sm:py-10">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(255,125,35,0.17),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(237,101,20,0.18),transparent_55%),linear-gradient(165deg,#ffebd9,#ffffff)] px-4 py-6 sm:px-8 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -71,12 +71,12 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
             </div>
           </div>
           <div className="grid min-w-0 items-end gap-3 lg:grid-cols-[1.3fr_0.7fr]">
-            <div className="flex items-end justify-center overflow-hidden rounded-[1.6rem] bg-black/30 ring-1 ring-gold/30">
+            <div className="flex items-end justify-center overflow-hidden rounded-[1.6rem] bg-orange-50 ring-1 ring-gold/30">
               <Cover slug={hero[0].slug} alt={guide.heroAlt} className="h-64 w-auto object-contain sm:h-80" />
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
               {hero.slice(1).map((game) => (
-                <div key={game.slug} className="flex items-center justify-center rounded-2xl bg-black/30 p-2 ring-1 ring-orange/30">
+                <div key={game.slug} className="flex items-center justify-center rounded-2xl bg-orange-50 p-2 ring-1 ring-orange/30">
                   <Cover slug={game.slug} alt={game.name} className="h-auto max-h-40 w-auto object-contain" />
                 </div>
               ))}
@@ -92,7 +92,7 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
           {featured.map((game, index) => (
             <li key={game.slug} className={index === 0 ? "col-span-2 lg:row-span-2" : ""}>
               <a href={`#game-${game.slug}`} className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1">
-                <span className={`flex items-end justify-center bg-[#120e0c] ${index === 0 ? "h-64 sm:h-80" : "h-40 sm:h-48"}`}>
+                <span className={`flex items-end justify-center bg-white ${index === 0 ? "h-64 sm:h-80" : "h-40 sm:h-48"}`}>
                   <Cover slug={game.slug} alt={game.name} className={`w-auto object-contain transition duration-300 group-hover:scale-105 ${index === 0 ? "h-60 sm:h-72" : "h-36 sm:h-44"}`} />
                 </span>
                 <span className="block p-4">
@@ -124,7 +124,7 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
           <ol className="grid gap-4 md:grid-cols-3">
             {guide.steps.map((step, index) => (
               <li key={step.title} className="surface relative overflow-hidden rounded-3xl">
-                <div className="flex h-36 items-end justify-center bg-[#120e0c]">
+                <div className="flex h-36 items-end justify-center bg-white">
                   <Cover slug={STEP_ART[index]} alt="" className="h-32 w-auto object-contain" />
                 </div>
                 <div className="p-4">
@@ -145,7 +145,7 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
           {dict.games.map((game) => (
             <li key={game.slug}>
               <a href={`#game-${game.slug}`} className="surface block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-0.5">
-                <span className="flex h-28 items-end justify-center bg-[#120e0c] sm:h-36">
+                <span className="flex h-28 items-end justify-center bg-white sm:h-36">
                   <Cover slug={game.slug} alt={game.name} className="h-24 w-auto object-contain sm:h-32" />
                 </span>
                 <span className="block px-2 py-2 text-center text-xs font-semibold break-words text-cream">{game.name}</span>
@@ -163,7 +163,7 @@ export function GamesView({ locale, dict, path }: { locale: Locale; dict: Dictio
         </div>
       </section>
 
-      <section className="mt-16 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#2a120c,#090807)]">
+      <section className="mt-16 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#ffebd9,#ffffff)]">
         <div className="grid items-center lg:grid-cols-[1.1fr_0.9fr]">
           <div className="p-6 sm:p-8">
             <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.closeTitle}</h2>

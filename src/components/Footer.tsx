@@ -12,7 +12,7 @@ type Props = {
 export function Footer({ locale, dict }: Props) {
   const year = 2026;
   return (
-    <footer className="mt-16 border-t border-[rgba(240,193,75,0.16)] bg-[#0c0a09]">
+    <footer className="mt-16 border-t border-[rgba(237,101,20,0.16)] bg-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Image src="/images/brand/m2-logo.webp" alt="M2 Casino" width={256} height={131} className="h-12 w-auto" />
@@ -48,14 +48,14 @@ export function Footer({ locale, dict }: Props) {
           <h2 className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">{dict.footer.payments}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {dict.payments.map((method) => (
-              <li key={method.name} className="rounded-full border border-[rgba(240,193,75,0.25)] px-3 py-1 text-xs text-cream">
+              <li key={method.name} className="rounded-full border border-[rgba(237,101,20,0.25)] px-3 py-1 text-xs text-cream">
                 {method.name}
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs leading-5 text-muted">{dict.footer.paymentNote}</p>
         </div>
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-orange/15 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted">
             © {year} {dict.footer.rights}
           </p>
@@ -64,7 +64,7 @@ export function Footer({ locale, dict }: Props) {
               <li key={social.href}>
                 <a
                   href={social.href}
-                  className="text-xs font-medium text-gold-soft hover:text-white"
+                  className="text-xs font-medium text-gold-soft hover:text-orange"
                   target="_blank"
                   rel="noreferrer"
                 >

@@ -79,13 +79,13 @@ export function FaqBoard({
           <div className="relative min-h-72 overflow-hidden rounded-[1.6rem] ring-1 ring-gold/30 sm:min-h-96 lg:min-h-[30rem]">
             <Image src={FAQ_IMAGES.hero} alt={guide.alts.hero} fill priority sizes="(max-width: 1024px) 100vw, 62vw" className="object-cover" />
           </div>
-          <aside className="rounded-[1.6rem] border border-gold/35 bg-[#120e0b] p-4 sm:p-5">
+          <aside className="rounded-[1.6rem] border border-gold/35 bg-white p-4 sm:p-5">
             <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">{guide.panelTitle}</p>
             <ol className="mt-2">
               {guide.groups.map((group, index) => {
                 const selected = active === group.id;
                 return (
-                  <li key={group.id} className="border-t border-white/10">
+                  <li key={group.id} className="border-t border-orange/15">
                     <button
                       type="button"
                       onClick={() => select(group.id, true)}
@@ -136,7 +136,7 @@ export function FaqBoard({
                   setOpen(null);
                 }}
                 placeholder={guide.searchPlaceholder}
-                className="w-full rounded-full border border-gold/35 bg-[#100c09] py-4 pr-4 pl-12 text-base text-cream outline-none placeholder:text-muted/70 focus:border-orange focus:ring-2 focus:ring-orange/40"
+                className="w-full rounded-full border border-gold/35 bg-white py-4 pr-4 pl-12 text-base text-cream outline-none placeholder:text-muted/70 focus:border-orange focus:ring-2 focus:ring-orange/40"
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ export function FaqBoard({
             aria-selected={active === "all"}
             aria-controls="answers"
             onClick={() => select("all")}
-            className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-sm font-semibold ${active === "all" ? "bg-orange text-white" : "bg-black/40 text-cream ring-1 ring-gold/35 hover:text-gold"}`}
+            className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-sm font-semibold ${active === "all" ? "bg-orange text-white" : "bg-orange-50 text-cream ring-1 ring-gold/35 hover:text-gold"}`}
           >
             <span>{guide.allLabel}</span>
             <span>{guide.countLabel.replace("{n}", String(catalogue))}</span>
@@ -189,7 +189,7 @@ export function FaqBoard({
                     aria-selected={selected}
                     aria-controls="answers"
                     onClick={() => select(group.id)}
-                    className={`group flex h-full w-full items-center gap-2.5 rounded-2xl p-2 text-left transition hover:-translate-y-0.5 sm:gap-3 sm:p-2.5 ${selected ? "bg-[#24140f] ring-2 ring-orange" : "bg-[#0c0a09] ring-1 ring-white/10 hover:ring-gold/50"} ${group.matchCount === 0 ? "opacity-55" : ""}`}
+                    className={`group flex h-full w-full items-center gap-2.5 rounded-2xl p-2 text-left transition hover:-translate-y-0.5 sm:gap-3 sm:p-2.5 ${selected ? "bg-panel ring-2 ring-orange" : "bg-white ring-1 ring-orange/15 hover:ring-gold/50"} ${group.matchCount === 0 ? "opacity-55" : ""}`}
                   >
                     <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl sm:h-16 sm:w-20">
                       <Image src={FAQ_IMAGES[group.id]} alt={guide.alts[group.id]} fill sizes="80px" className="object-cover transition duration-300 group-hover:scale-105" />
@@ -216,7 +216,7 @@ export function FaqBoard({
         </div>
 
         {shown === 0 ? (
-          <div className="mt-6 border-l-2 border-orange bg-[#100c09] px-5 py-5">
+          <div className="mt-6 border-l-2 border-orange bg-white px-5 py-5">
             <h3 className="text-lg font-semibold text-cream">{guide.emptyTitle}</h3>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{guide.emptyText}</p>
           </div>
@@ -241,13 +241,13 @@ export function FaqBoard({
                         <p className="mt-1 text-sm leading-6 text-muted">{group.text}</p>
                       </div>
                     </div>
-                    <div className="mt-3 border-t border-white/10">
+                    <div className="mt-3 border-t border-orange/15">
                       {group.items.map((item, index) => {
                         const key = `${group.id}:${item.q}`;
                         const expanded = open === key;
                         const panelId = `faq-panel-${group.id}-${index}`;
                         return (
-                          <div key={key} className="border-b border-white/10">
+                          <div key={key} className="border-b border-orange/15">
                             <h4>
                               <button
                                 type="button"

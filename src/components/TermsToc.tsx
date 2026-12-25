@@ -24,7 +24,7 @@ export function TermsToc({ title, items }: { title: string; items: { id: string;
   }, [items]);
 
   return (
-    <nav aria-label={title} className="rounded-[1.2rem] border border-gold/25 bg-[#100d0b] p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto">
+    <nav aria-label={title} className="rounded-[1.2rem] border border-gold/25 bg-white p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto">
       <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">{title}</p>
       <ol className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
         {items.map((item, index) => {

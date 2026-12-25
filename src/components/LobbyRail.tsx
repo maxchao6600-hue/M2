@@ -169,7 +169,7 @@ export function LobbyRail({
           <ul key={copy} data-set="" className="flex shrink-0 gap-4 pr-4" aria-hidden={copy > 0 ? true : undefined}>
             {games.map((game) => (
               <li key={`${copy}-${game.slug}`} className="surface w-40 shrink-0 overflow-hidden rounded-3xl sm:w-48">
-                <div className="flex h-52 items-end justify-center bg-[#120e0c] sm:h-60">
+                <div className="flex h-52 items-end justify-center bg-white sm:h-60">
                   <Image src={images[game.slug]} alt={copy === 0 ? game.name : ""} width={256} height={320} draggable={false} className="h-48 w-auto object-contain sm:h-56" />
                 </div>
                 <p className="px-3 py-3 text-sm font-semibold text-cream">{game.name}</p>

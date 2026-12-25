@@ -104,7 +104,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
         </ol>
       </nav>
 
-      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(216,58,18,0.48),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(240,193,75,0.18),transparent_55%),linear-gradient(165deg,#1a0d08,#090807)] px-4 py-6 sm:px-8 sm:py-10">
+      <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-[radial-gradient(640px_280px_at_88%_0%,rgba(255,125,35,0.17),transparent_60%),radial-gradient(420px_240px_at_0%_100%,rgba(237,101,20,0.18),transparent_55%),linear-gradient(165deg,#ffebd9,#ffffff)] px-4 py-6 sm:px-8 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
@@ -145,7 +145,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
           href={`/blog/${featured.slug}`}
           className="surface mt-5 grid overflow-hidden rounded-[1.8rem] transition duration-300 hover:-translate-y-1 lg:grid-cols-[1.35fr_0.65fr]"
         >
-          <span className="relative block aspect-[16/9] bg-[#120c09] lg:aspect-auto lg:min-h-[24rem]">
+          <span className="relative block aspect-[16/9] bg-panel lg:aspect-auto lg:min-h-[24rem]">
             <Image
               src={POST_IMAGES[featured.slug]}
               alt={postCoverAlt(guide, featured.slug)}
@@ -178,7 +178,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
               href={`/blog/${picks[0].slug}`}
               className="surface group overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1 lg:col-span-3"
             >
-              <span className="relative block aspect-[16/9] bg-[#120c09]">
+              <span className="relative block aspect-[16/9] bg-panel">
                 <Image
                   src={POST_IMAGES[picks[0].slug]}
                   alt={postCoverAlt(guide, picks[0].slug)}
@@ -198,7 +198,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
                 href={`/blog/${post.slug}`}
                 className="surface group grid overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1 sm:grid-cols-[11rem_1fr]"
               >
-                <span className="relative block aspect-[16/9] bg-[#120c09] sm:aspect-auto sm:min-h-36">
+                <span className="relative block aspect-[16/9] bg-panel sm:aspect-auto sm:min-h-36">
                   <Image
                     src={POST_IMAGES[post.slug]}
                     alt={postCoverAlt(guide, post.slug)}
@@ -235,7 +235,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
                   href="/blog/reading-the-lobby"
                   className="surface group flex h-full flex-col overflow-hidden rounded-[1.6rem] transition duration-300 hover:-translate-y-1"
                 >
-                  <span className={art.fit === "contain" ? "flex h-44 items-center justify-center bg-[#120c09]" : "relative block aspect-[4/3] bg-[#120c09]"}>
+                  <span className={art.fit === "contain" ? "flex h-44 items-center justify-center bg-panel" : "relative block aspect-[4/3] bg-panel"}>
                     {art.fit === "contain" ? (
                       <Image src={art.src} alt={art.alt} width={256} height={320} className="h-40 w-auto object-contain" />
                     ) : (
@@ -310,7 +310,7 @@ export function BlogView({ locale, dict, path }: { locale: Locale; dict: Diction
 
       <section className="relative mt-16 overflow-hidden rounded-[2rem]">
         <Image src={BLOG_SCENES.live} alt="" fill sizes="100vw" className="object-cover" />
-        <div className="relative bg-gradient-to-r from-black/80 via-black/70 to-black/45 px-5 py-10 sm:px-10 sm:py-14">
+        <div className="relative bg-gradient-to-r from-white via-white/95 to-white/75 px-5 py-10 sm:px-10 sm:py-14">
           <h2 className="font-display max-w-xl text-4xl text-cream">{guide.closeTitle}</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-cream/80">{guide.closeLead}</p>
           <ul className="mt-6 flex flex-wrap gap-3">

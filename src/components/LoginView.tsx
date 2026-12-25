@@ -67,7 +67,7 @@ export function LoginView({ locale, dict, path }: { locale: Locale; dict: Dictio
           <LocaleLink locale={locale} href="/register" className="btn-ghost mt-5 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold">
             {dict.cta.register}
           </LocaleLink>
-          <div className="relative mt-6 hidden h-44 overflow-hidden rounded-3xl bg-[#1a100c] lg:block">
+          <div className="relative mt-6 hidden h-44 overflow-hidden rounded-3xl bg-panel lg:block">
             <Image src={art.src} alt={guide.artAlt} fill sizes="40vw" className="object-contain object-center" />
           </div>
         </div>

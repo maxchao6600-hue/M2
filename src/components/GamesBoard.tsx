@@ -74,7 +74,7 @@ export function GamesBoard({
                 onClick={() => choose(item.id)}
                 className={`surface grid min-w-0 grid-cols-[7.5rem_1fr] overflow-hidden rounded-[1.6rem] text-left transition duration-300 hover:-translate-y-0.5 ${selected ? "ring-2 ring-orange" : ""}`}
               >
-                <span className="flex items-end justify-center bg-[#120e0c]">
+                <span className="flex items-end justify-center bg-white">
                   <Image src={thumb} alt="" width={180} height={220} className="h-28 w-auto object-contain" />
                 </span>
                 <span className="px-4 py-4">
@@ -99,7 +99,7 @@ export function GamesBoard({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={guide.searchPlaceholder}
-              className="w-full rounded-full border border-gold/30 bg-black/30 px-4 py-3 text-sm text-cream outline-none placeholder:text-muted"
+              className="w-full rounded-full border border-gold/30 bg-orange-50 px-4 py-3 text-sm text-cream outline-none placeholder:text-muted"
             />
           </label>
           <label className="min-w-44">
@@ -107,7 +107,7 @@ export function GamesBoard({
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value as "published" | "az" | "za")}
-              className="h-full w-full rounded-full border border-gold/30 bg-black/30 px-4 py-3 text-sm text-cream"
+              className="h-full w-full rounded-full border border-gold/30 bg-orange-50 px-4 py-3 text-sm text-cream"
             >
               {guide.sorts.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -125,7 +125,7 @@ export function GamesBoard({
         <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {visible.map((game) => (
             <li key={game.slug} id={`game-${game.slug}`} className="surface scroll-mt-28 overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1">
-              <div className="flex h-44 items-end justify-center bg-[#120e0c] sm:h-56">
+              <div className="flex h-44 items-end justify-center bg-white sm:h-56">
                 <Image src={images[game.slug]} alt={game.name} width={256} height={320} className="h-40 w-auto object-contain sm:h-52" />
               </div>
               <div className="px-3 py-3">
@@ -145,7 +145,7 @@ export function GamesBoard({
           {guide.topics.map((topic) => {
             const filterId = topic.id === "slots" || topic.id === "mahjong" ? topic.id : null;
             const art = (
-              <span className="flex h-40 items-end justify-center bg-[#120e0c] sm:h-full">
+              <span className="flex h-40 items-end justify-center bg-white sm:h-full">
                 <Image src={TOPIC_ART[topic.id]} alt="" width={280} height={360} className="h-36 w-auto object-contain" />
               </span>
             );

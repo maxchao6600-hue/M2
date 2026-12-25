@@ -84,7 +84,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
             ))}
           </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-white/10">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-orange/15">
           <Image src={RESPONSIBLE_IMAGES.balance} alt="" fill sizes="(max-width: 1024px) 100vw, 46vw" className="object-cover" />
         </div>
         <blockquote className="border-y border-gold/30 py-6 font-display text-2xl leading-snug text-cream sm:text-3xl lg:col-span-2">
@@ -111,7 +111,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
             </ul>
           </div>
         </div>
-        <div className="mt-8 grid gap-6 rounded-[1.6rem] bg-[#140e0b] p-5 ring-1 ring-white/10 sm:p-6 lg:grid-cols-[7rem_1fr]">
+        <div className="mt-8 grid gap-6 rounded-[1.6rem] bg-panel p-5 ring-1 ring-orange/15 sm:p-6 lg:grid-cols-[7rem_1fr]">
           <div className="relative aspect-square overflow-hidden rounded-2xl ring-1 ring-gold/20">
             <Image src={RESPONSIBLE_IMAGES.time} alt="" fill sizes="160px" className="object-cover" />
           </div>
@@ -144,7 +144,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
           <p className="mt-2 max-w-3xl text-sm leading-7 text-muted">{guide.priorityLead}</p>
           <ol className="mt-4 grid gap-4 sm:grid-cols-2">
             {guide.priority.map((item, index) => (
-              <li key={item} className="border-t border-white/10 pt-3 text-sm leading-6 text-cream/90">
+              <li key={item} className="border-t border-orange/15 pt-3 text-sm leading-6 text-cream/90">
                 <span className="mr-2 font-display text-orange">{String(index + 1).padStart(2, "0")}</span>
                 {item}
               </li>
@@ -154,7 +154,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
       </section>
 
       <section className="mt-16 grid items-start gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-white/10 lg:aspect-[3/4] lg:max-h-[36rem]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] ring-1 ring-orange/15 lg:aspect-[3/4] lg:max-h-[36rem]">
           <Image src={RESPONSIBLE_IMAGES.warning} alt="" fill sizes="(max-width: 1024px) 100vw, 36vw" className="object-cover" />
         </div>
         <div className="min-w-0">
@@ -164,7 +164,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
             {guide.signs.map((sign, index) => {
               const marked = index === 0 || index === 2 || index === 7;
               return (
-                <li key={sign.title} className={marked ? "rounded-2xl bg-[#1a100c] p-4 ring-1 ring-orange/40" : "border-b border-white/10 pb-4"}>
+                <li key={sign.title} className={marked ? "rounded-2xl bg-panel p-4 ring-1 ring-orange/40" : "border-b border-orange/15 pb-4"}>
                   <p className="font-display text-sm text-gold">{String(index + 1).padStart(2, "0")}</p>
                   <h3 className="mt-1 text-lg font-semibold text-cream">{sign.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-muted">{sign.text}</p>
@@ -198,7 +198,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
       </section>
 
       <section className="mt-16 grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ring-1 ring-white/10">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ring-1 ring-orange/15">
           <Image src={RESPONSIBLE_IMAGES.selfcheck} alt="" fill sizes="(max-width: 1024px) 100vw, 36vw" className="object-cover" />
         </div>
         <div className="min-w-0">
@@ -211,7 +211,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
       </section>
 
       <section className="mt-16">
-        <div className="relative mb-6 aspect-[21/9] max-h-72 overflow-hidden rounded-[1.6rem] ring-1 ring-white/10">
+        <div className="relative mb-6 aspect-[21/9] max-h-72 overflow-hidden rounded-[1.6rem] ring-1 ring-orange/15">
           <Image src={RESPONSIBLE_IMAGES.family} alt="" fill sizes="100vw" className="object-cover" />
         </div>
         <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.lifeTitle}</h2>
@@ -242,12 +242,12 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
             <Image src={RESPONSIBLE_IMAGES.support} alt="" fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover" />
           </div>
         </div>
-        <div className="mt-8 rounded-[1.6rem] bg-[#100c09] p-5 ring-1 ring-white/10 sm:p-6">
+        <div className="mt-8 rounded-[1.6rem] bg-white p-5 ring-1 ring-orange/15 sm:p-6">
           <h3 className="font-display text-2xl text-cream">{guide.resourcesTitle}</h3>
           <p className="mt-2 text-sm leading-7 text-muted">{guide.resourcesNote}</p>
           <ul className="mt-5 grid gap-4">
             {guide.resources.map((resource) => (
-              <li key={resource.name} className="border-t border-white/10 pt-4">
+              <li key={resource.name} className="border-t border-orange/15 pt-4">
                 <p className="text-lg font-semibold text-cream">{resource.name}</p>
                 {resource.meta ? <p className="mt-1 font-display text-gold">{resource.meta}</p> : null}
                 <p className="mt-2 text-sm leading-6 text-muted">{resource.text}</p>
@@ -261,12 +261,12 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
           </ul>
           <p className="mt-5 text-sm leading-7 text-cream/90">{guide.accountNote}</p>
         </div>
-        <div className="relative mt-6 aspect-[16/9] max-h-64 overflow-hidden rounded-[1.4rem] ring-1 ring-white/10">
+        <div className="relative mt-6 aspect-[16/9] max-h-64 overflow-hidden rounded-[1.4rem] ring-1 ring-orange/15">
           <Image src={RESPONSIBLE_IMAGES.help} alt="" fill sizes="100vw" className="object-cover" />
         </div>
       </section>
 
-      <section className="mt-16 rounded-[1.8rem] bg-[#1a120c] px-5 py-8 ring-1 ring-gold/20 sm:px-8">
+      <section className="mt-16 rounded-[1.8rem] bg-panel px-5 py-8 ring-1 ring-gold/20 sm:px-8">
         <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.principlesTitle}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{guide.principlesLead}</p>
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -296,7 +296,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
             const key = RELATED[index];
             return (
               <li key={item.href}>
-                <LocaleLink locale={locale} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-[#100c09] ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-gold/40">
+                <LocaleLink locale={locale} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-orange/15 transition hover:-translate-y-0.5 hover:ring-gold/40">
                   <span className="relative block aspect-[4/3] overflow-hidden">
                     <Image src={RESPONSIBLE_IMAGES[key]} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition duration-300 group-hover:scale-105" />
                   </span>
@@ -312,7 +312,7 @@ export function ResponsibleView({ locale, dict, path }: { locale: Locale; dict: 
         </ul>
       </section>
 
-      <section className="mt-16 grid items-center gap-6 overflow-hidden rounded-[1.8rem] bg-[#120c09] ring-1 ring-orange/25 lg:grid-cols-2">
+      <section className="mt-16 grid items-center gap-6 overflow-hidden rounded-[1.8rem] bg-panel ring-1 ring-orange/25 lg:grid-cols-2">
         <div className="min-w-0 px-5 py-8 sm:px-8">
           <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.ctaTitle}</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-muted">{guide.ctaLead}</p>

@@ -64,8 +64,8 @@ export function RegisterView({ locale, dict, path }: { locale: Locale; dict: Dic
               </li>
             ))}
           </ul>
-          <p className="mt-4 rounded-2xl border border-gold/30 bg-[#120e0c] px-4 py-3 text-sm leading-6 text-gold-soft">{guide.ageNote}</p>
-          <div className="relative mt-5 hidden h-40 overflow-hidden rounded-3xl bg-[#1a100c] md:block lg:h-44">
+          <p className="mt-4 rounded-2xl border border-gold/30 bg-white px-4 py-3 text-sm leading-6 text-gold-soft">{guide.ageNote}</p>
+          <div className="relative mt-5 hidden h-40 overflow-hidden rounded-3xl bg-panel md:block lg:h-44">
             <Image src={art.src} alt={guide.artAlt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain object-center" />
           </div>
         </div>
@@ -90,7 +90,7 @@ export function RegisterView({ locale, dict, path }: { locale: Locale; dict: Dic
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted sm:text-base">{guide.requirementsLead}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {guide.requirements.map((item) => (
-            <li key={item.title} className="min-w-0 rounded-3xl border border-orange/35 bg-[#100c0a] p-5">
+            <li key={item.title} className="min-w-0 rounded-3xl border border-orange/35 bg-white p-5">
               <h3 className="text-lg font-semibold text-gold-soft">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
             </li>

@@ -54,14 +54,14 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
   return (
     <>
       <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
-        <div className="overflow-hidden rounded-[2rem] border border-gold/20 bg-[#190e0a]">
-          <div className="grid items-center bg-[radial-gradient(ellipse_at_76%_60%,#a73c1470,transparent_52%),linear-gradient(120deg,#110f0e,#32170e)] md:grid-cols-[1.15fr_1fr]">
+        <div className="overflow-hidden rounded-[2rem] border border-gold/20 bg-white">
+          <div className="grid items-center bg-[radial-gradient(ellipse_at_76%_60%,#ff9c4938,transparent_52%),linear-gradient(120deg,#ffffff,#ffebd9)] md:grid-cols-[1.15fr_1fr]">
             <div className="px-6 pt-9 md:py-14 lg:pl-14">
               <p className="flex items-center gap-3 text-xs font-bold tracking-widest text-gold uppercase">
                 <span className="h-px w-8 bg-gold" />{hero.label}
               </p>
               <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-tight font-bold tracking-tight text-cream">
-                M2 <span className="bg-linear-to-b from-[#fff1bf] to-[#ed962e] bg-clip-text text-transparent">Casino</span>
+                M2 <span className="bg-linear-to-b from-[#e15b00] to-[#b93b00] bg-clip-text text-transparent">Casino</span>
               </h1>
               <p className="mt-2 text-xl font-semibold text-cream lg:text-3xl">{hero.heading}</p>
               <p className="mt-4 max-w-md leading-7 text-muted">{hero.intro}</p>
@@ -75,7 +75,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
           </div>
           <nav aria-label={hero.label} className="grid grid-cols-2 gap-px border-t border-gold/15 bg-gold/10 md:grid-cols-4">
             {["/login", "/download", "/payment-methods", "/responsible-gaming"].map((href, i) => (
-              <LocaleLink key={href} locale={locale} href={href} className="flex items-center justify-between gap-2 bg-[#1b1511] px-4 py-5 text-sm font-semibold text-cream hover:bg-[#362319] lg:px-7">
+              <LocaleLink key={href} locale={locale} href={href} className="flex items-center justify-between gap-2 bg-white px-4 py-5 text-sm font-semibold text-cream hover:bg-orange-100 lg:px-7">
                 {hero.links[i]}<span aria-hidden className="text-lg text-gold">↗</span>
               </LocaleLink>
             ))}
@@ -103,7 +103,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
           {dict.home.categories.map((category, index) => (
             <li key={category.name}>
               <LocaleLink locale={locale} href={category.href} className="surface flex h-full gap-4 rounded-3xl p-4">
-                <span className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#1a100c]">
+                <span className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-panel">
                   <Image
                     src={CATEGORY_IMAGES[index]}
                     alt=""
@@ -126,7 +126,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
         <SectionHeading title={dict.home.studioTitle} lead={dict.home.studioLead} />
         <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {PROVIDERS.map((provider) => (
-            <li key={provider.name} className="surface flex h-52 items-center justify-center rounded-3xl bg-[#1a100c] p-3">
+            <li key={provider.name} className="surface flex h-52 items-center justify-center rounded-3xl bg-panel p-3">
               <Image src={provider.src} alt={provider.name} width={200} height={260} className="max-h-44 w-auto object-contain" />
             </li>
           ))}
@@ -170,7 +170,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
             {dict.cta.register}
           </LocaleLink>
         </div>
-        <div className="flex justify-center rounded-3xl bg-[#1a100c] p-6">
+        <div className="flex justify-center rounded-3xl bg-panel p-6">
           <Image
             src={GAME_IMAGES["wild-ape"]}
             alt="Wild Ape"
@@ -186,8 +186,8 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {dict.home.platforms.map((platform, index) => (
             <li key={platform.name} className="surface rounded-3xl p-5">
-              <div className="mx-auto mb-4 w-40 rounded-[1.8rem] border-4 border-[#2a2118] bg-black p-2">
-                <div className="flex h-56 items-center justify-center overflow-hidden rounded-[1.2rem] bg-[#1a100c]">
+              <div className="mx-auto mb-4 w-40 rounded-[1.8rem] border-4 border-orange-200 bg-orange-50 p-2">
+                <div className="flex h-56 items-center justify-center overflow-hidden rounded-[1.2rem] bg-panel">
                   <Image
                     src={PHONE_SCREENS[index]}
                     alt=""

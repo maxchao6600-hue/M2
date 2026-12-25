@@ -62,7 +62,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
       </nav>
 
       <section className="mt-5 grid items-stretch gap-4 lg:grid-cols-[0.86fr_1.14fr]">
-        <div className="flex min-w-0 flex-col justify-center rounded-[2rem] bg-[#120c09] px-5 py-7 ring-1 ring-gold/25 sm:px-8 sm:py-10">
+        <div className="flex min-w-0 flex-col justify-center rounded-[2rem] bg-panel px-5 py-7 ring-1 ring-gold/25 sm:px-8 sm:py-10">
           <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{page.eyebrow}</p>
           <h1 className="font-display mt-2 break-words text-4xl leading-tight text-cream sm:text-5xl">{page.h1}</h1>
           <p className="mt-3 max-w-xl text-base leading-7 text-muted">{page.lead}</p>
@@ -70,7 +70,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
             {guide.formCta}
           </a>
           {telegram ? (
-            <aside className="mt-6 rounded-2xl border border-orange/40 bg-black/40 p-4">
+            <aside className="mt-6 rounded-2xl border border-orange/40 bg-orange-50 p-4">
               <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{guide.replyLabel}</p>
               <a href={telegram.href} target="_blank" rel="noreferrer" className="mt-2 block text-lg font-semibold text-cream hover:text-gold">
                 {telegram.label}
@@ -93,7 +93,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
             <Image src={CONTACT_IMAGES.channels} alt={guide.alts.channels} fill sizes="(max-width: 1024px) 100vw, 34vw" className="object-cover" />
           </div>
           {telegram ? (
-            <a href={telegram.href} target="_blank" rel="noreferrer" className="grid overflow-hidden rounded-[1.6rem] bg-[#2a160f] ring-2 ring-orange/55 transition hover:-translate-y-0.5 sm:grid-cols-[0.9fr_1.1fr]">
+            <a href={telegram.href} target="_blank" rel="noreferrer" className="grid overflow-hidden rounded-[1.6rem] bg-panel ring-2 ring-orange/55 transition hover:-translate-y-0.5 sm:grid-cols-[0.9fr_1.1fr]">
               <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-56">
                 <Image src={CONTACT_IMAGES.telegram} alt={guide.alts.telegram} fill sizes="(max-width: 640px) 100vw, 28vw" className="object-cover" />
               </div>
@@ -108,8 +108,8 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {updates.map((social) => (
             <li key={social.href}>
-              <a href={social.href} target="_blank" rel="noreferrer" className={`flex h-full items-center gap-3 rounded-2xl border-l-4 bg-[#120c09] px-4 py-3 ring-1 ring-white/10 transition hover:-translate-y-0.5 ${CHANNEL_ACCENT[social.label] ?? "border-gold/50"}`}>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/50 text-sm font-semibold text-gold" aria-hidden>
+              <a href={social.href} target="_blank" rel="noreferrer" className={`flex h-full items-center gap-3 rounded-2xl border-l-4 bg-panel px-4 py-3 ring-1 ring-orange/15 transition hover:-translate-y-0.5 ${CHANNEL_ACCENT[social.label] ?? "border-gold/50"}`}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-sm font-semibold text-gold" aria-hidden>
                   {social.label.slice(0, 1)}
                 </span>
                 <span className="min-w-0">
@@ -131,7 +131,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
             const span = index < 2 ? "xl:col-span-3" : index === 5 ? "xl:col-span-6" : "xl:col-span-2";
             const wide = index === 5;
             return (
-              <li key={item.title} className={`${span} group overflow-hidden rounded-[1.5rem] bg-[#120c09] ring-1 ring-gold/20 transition hover:-translate-y-0.5 hover:ring-gold/50`}>
+              <li key={item.title} className={`${span} group overflow-hidden rounded-[1.5rem] bg-panel ring-1 ring-gold/20 transition hover:-translate-y-0.5 hover:ring-gold/50`}>
                 <div className={wide ? "md:grid md:grid-cols-[18rem_1fr]" : ""}>
                   <div className={`relative overflow-hidden ${wide ? "aspect-[16/9] md:aspect-auto md:min-h-44" : "aspect-[16/9]"}`}>
                     <Image src={CATEGORY_IMAGES[index]} alt={categoryAlts[index]} fill sizes={wide ? "(max-width: 768px) 100vw, 24vw" : "(max-width: 768px) 100vw, 32vw"} className="object-cover transition duration-500 group-hover:scale-105" />
@@ -152,7 +152,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.6rem] ring-1 ring-gold/25 lg:aspect-[4/5]">
             <Image src={CONTACT_IMAGES.form} alt={guide.alts.form} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
           </div>
-          <div className="rounded-[1.5rem] border border-gold/25 bg-[#120c09] p-5">
+          <div className="rounded-[1.5rem] border border-gold/25 bg-panel p-5">
             <h2 className="font-display text-2xl text-cream">{guide.processTitle}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{guide.processLead}</p>
             <ol className="mt-4 grid gap-4">
@@ -199,7 +199,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
             const visual = RELATED_IMAGES[item.href];
             return (
               <li key={item.href}>
-                <LocaleLink locale={locale} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#0c0a09] ring-1 ring-gold/20 transition hover:-translate-y-1 hover:ring-orange/50">
+                <LocaleLink locale={locale} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-gold/20 transition hover:-translate-y-1 hover:ring-orange/50">
                   {visual ? (
                     <div className="relative aspect-[16/9]">
                       <Image src={visual.src} alt={guide.alts[visual.key]} fill sizes="(max-width: 768px) 100vw, 30vw" className="object-cover transition duration-500 group-hover:scale-105" />
@@ -221,7 +221,7 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
         <div className="absolute inset-0">
           <Image src={CONTACT_IMAGES.cta} alt={guide.alts.cta} fill sizes="100vw" className="object-cover" />
         </div>
-        <div className="absolute inset-0 bg-black/72" />
+        <div className="absolute inset-0 bg-white/90" />
         <div className="relative max-w-2xl px-5 py-14 sm:px-10 sm:py-16">
           <h2 className="font-display text-3xl text-cream sm:text-4xl">{guide.formTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-cream/85">{guide.processLead}</p>
@@ -236,8 +236,8 @@ export function ContactView({ locale, dict, path }: { locale: Locale; dict: Dict
 
 function securityClass(index: number) {
   const shared = "rounded-2xl p-4";
-  if (index === 0) return `${shared} border-l-4 border-orange bg-black/45`;
-  if (index === 1) return `${shared} border border-gold/40 bg-[#1a120c]`;
-  if (index === 2) return `${shared} ring-1 ring-cream/15 bg-[#090807]`;
-  return `${shared} border border-orange/35 bg-[#24140f]`;
+  if (index === 0) return `${shared} border-l-4 border-orange bg-orange-50`;
+  if (index === 1) return `${shared} border border-gold/40 bg-panel`;
+  if (index === 2) return `${shared} ring-1 ring-cream/15 bg-white`;
+  return `${shared} border border-orange/35 bg-panel`;
 }
