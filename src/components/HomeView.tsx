@@ -53,48 +53,55 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
-        <div className="overflow-hidden rounded-[2rem] border border-gold/20 bg-white">
-          <div className="grid items-center bg-[radial-gradient(ellipse_at_76%_60%,#ff9c4938,transparent_52%),linear-gradient(120deg,#ffffff,#ffebd9)] md:grid-cols-[1.15fr_1fr]">
-            <div className="px-6 pt-9 md:py-14 lg:pl-14">
-              <p className="flex items-center gap-3 text-xs font-bold tracking-widest text-gold uppercase">
-                <span className="h-px w-8 bg-gold" />{hero.label}
-              </p>
-              <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-tight font-bold tracking-tight text-cream">
-                M2 <span className="bg-linear-to-b from-[#e15b00] to-[#b93b00] bg-clip-text text-transparent">Casino</span>
-              </h1>
-              <p className="mt-2 text-xl font-semibold text-cream lg:text-3xl">{hero.heading}</p>
-              <p className="mt-4 max-w-md leading-7 text-muted">{hero.intro}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <LocaleLink locale={locale} href="/blog/reading-the-lobby" className="rounded-full bg-gold-soft px-5 py-3 text-sm font-bold text-ink hover:bg-gold">{hero.compare} <span aria-hidden>→</span></LocaleLink>
-                <LocaleLink locale={locale} href="/faq" className="text-sm font-bold text-cream underline decoration-gold/60 underline-offset-4">{hero.faq}</LocaleLink>
-              </div>
+      <section className="home-hero">
+        <div className="relative mx-auto grid max-w-7xl items-center px-5 pb-9 sm:grid-cols-[55%_45%] sm:px-6">
+          <div className="relative z-10 py-8 sm:py-12 lg:pl-6">
+            <p className="flex items-center gap-3 text-xs font-bold tracking-widest uppercase">
+              <span className="h-0.5 w-7 bg-white" />{hero.label}
+            </p>
+            <h1 className="mt-3 text-[clamp(2.65rem,6vw,5rem)] leading-none font-extrabold tracking-[-0.065em]">M2 Casino</h1>
+            <p className="mt-3 text-base font-bold max-sm:max-w-[51%] lg:text-2xl">{hero.heading}</p>
+            <p className="mt-3 hidden max-w-md text-sm leading-6 sm:block">{hero.intro}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4 max-sm:max-w-[48%]">
+              <LocaleLink locale={locale} href="/blog/reading-the-lobby" className="rounded-xl bg-white px-4 py-3 text-sm font-extrabold text-orange shadow-md transition hover:-translate-y-1">{hero.compare} <span aria-hidden>→</span></LocaleLink>
+              <LocaleLink locale={locale} href="/faq" className="px-2 text-sm font-bold hover:underline">{hero.faq}</LocaleLink>
             </div>
-            <Image src="/images/hero/m2-temple.webp" alt="" width={585} height={634} preload unoptimized
-              className="mx-auto mt-5 w-[72%] max-w-[440px] md:w-[90%]" />
           </div>
-          <nav aria-label={hero.label} className="grid grid-cols-2 gap-px border-t border-gold/15 bg-gold/10 md:grid-cols-4">
-            {["/login", "/download", "/payment-methods", "/responsible-gaming"].map((href, i) => (
-              <LocaleLink key={href} locale={locale} href={href} className="flex items-center justify-between gap-2 bg-white px-4 py-5 text-sm font-semibold text-cream hover:bg-orange-100 lg:px-7">
-                {hero.links[i]}<span aria-hidden className="text-lg text-gold">↗</span>
-              </LocaleLink>
-            ))}
-          </nav>
+          <div className="home-art">
+            <Image src="/images/hero/m2-temple.webp" alt="" width={585} height={634} preload
+              className="relative mx-auto w-full max-w-[365px] drop-shadow-xl" />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <SectionHeading title={dict.home.popularTitle} lead={dict.home.popularLead} />
+      <div className="relative mx-auto -mt-9 max-w-7xl px-4 sm:px-6">
+        <nav aria-label={hero.label} className="grid grid-cols-2 overflow-hidden rounded-2xl bg-white shadow-[0_8px_32px_#91360018] ring-1 ring-orange/10 md:grid-cols-4">
+          {[
+            ["/login", "M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"],
+            ["/download", "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"],
+            ["/payment-methods", "M3 5h18v14H3zM3 10h18M7 15h3"],
+            ["/responsible-gaming", "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"],
+          ].map(([href, path], i) => (
+            <LocaleLink key={href} locale={locale} href={href} className="flex items-center gap-2 px-3 py-4 max-[365px]:flex-col max-[365px]:text-center text-xs font-bold transition hover:bg-panel sm:gap-4 sm:px-6 sm:py-5 sm:text-sm">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange sm:size-11">
+                <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={path} /></svg>
+              </span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{hero.links[i]}</span><span aria-hidden className="ml-auto hidden text-xl text-orange sm:block">›</span>
+            </LocaleLink>
+          ))}
+        </nav>
+      </div>
+
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6">
         <GameCarousel
           games={dict.games}
           images={GAME_IMAGES}
           label={dict.home.popularTitle}
           prevLabel={dict.a11y.prev}
           nextLabel={dict.a11y.next}
+          viewAll={<LocaleLink locale={locale} href="/popular-games" className="text-sm font-bold text-orange hover:underline">{dict.cta.viewAll} →</LocaleLink>}
         />
-        <LocaleLink locale={locale} href="/popular-games" className="btn-ghost mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold">
-          {dict.cta.viewAll}
-        </LocaleLink>
+        <p className="mt-4 text-xs text-muted">{dict.home.popularLead}</p>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
@@ -124,10 +131,10 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <SectionHeading title={dict.home.studioTitle} lead={dict.home.studioLead} />
-        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {PROVIDERS.map((provider) => (
-            <li key={provider.name} className="surface flex h-52 items-center justify-center rounded-3xl bg-panel p-3">
-              <Image src={provider.src} alt={provider.name} width={200} height={260} className="max-h-44 w-auto object-contain" />
+            <li key={provider.name} className="flex h-32 items-center justify-center rounded-2xl bg-panel p-3">
+              <Image src={provider.src} alt={provider.name} width={200} height={260} className="max-h-28 w-auto object-contain" />
             </li>
           ))}
         </ul>
@@ -285,7 +292,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-8 sm:px-6">
-        <h2 className="font-display text-3xl text-cream">{dict.home.seoTitle}</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-cream">{dict.home.seoTitle}</h2>
         <div className="mt-6 grid gap-8">
           {dict.seoBlocks.map((block) => (
             <article key={block.heading}>
@@ -306,7 +313,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
 function SectionHeading({ title, lead }: { title: string; lead: string }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="font-display text-3xl text-cream sm:text-4xl">{title}</h2>
+      <h2 className="text-2xl font-extrabold tracking-tight text-cream sm:text-3xl">{title}</h2>
       <p className="mt-3 text-sm leading-7 text-muted sm:text-base">{lead}</p>
     </div>
   );

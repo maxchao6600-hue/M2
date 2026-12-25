@@ -36,6 +36,44 @@ body {
   font-family: var(--font-display);
 }
 
+.home-hero {
+  overflow: hidden;
+  color: white;
+  background: radial-gradient(ellipse at 78% 72%, #ffb64c, transparent 44%),
+    linear-gradient(110deg, #ad3000, #d64100 44%, #ff8016 85%);
+}
+
+.home-art {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  translate: -50% -45%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff3c9, #ffd06980);
+  box-shadow: 0 0 0 28px #ffffff1a, 0 0 0 70px #ffffff10;
+}
+
+@media (width < 40rem) {
+  .home-art {
+    position: absolute;
+    right: 0;
+    bottom: 2.5rem;
+    width: min(48%, 192px);
+  }
+
+  .home-hero {
+    background: linear-gradient(120deg, #ad3000 25%, #d84300 60%, #ff981f);
+  }
+}
+
 .game-rail {
   scrollbar-width: none;
 }
