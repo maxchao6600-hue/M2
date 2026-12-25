@@ -81,6 +81,7 @@ export default async function LocaleLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "WebSite",
+            alternateName: "M2",
             name: SITE_NAME,
             url: `${SITE_URL}/${locale}`,
             inLanguage: ["en", "zh-Hans", "ms"],

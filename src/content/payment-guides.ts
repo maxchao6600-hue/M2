@@ -1,0 +1,632 @@
+import type { PaymentGuide } from "@/content/types";
+
+const en: PaymentGuide = {
+  intro:
+    "This guide explains commonly referenced payment methods, including Touch 'n Go eWallet, FPX, GrabPay and DuitNow, along with practical transaction checks and payment security advice. The signed-in cashier decides which of these channels is open. This website does not take the payment.",
+  methodsCta: "Explore payment methods",
+  guideCta: "Read deposit and withdrawal guide",
+  logoNote: "This is a mark already published on the M2 website. It is not a claim of partnership, and it does not mean the channel is open on your account.",
+  exploreTitle: "Explore available payment methods",
+  exploreLead:
+    "Different payment channels offer different transaction experiences. The options displayed in your signed-in cashier determine which methods are available to your account.",
+  checksLabel: "What to check",
+  cautionLabel: "Important precaution",
+  methods: [
+    {
+      name: "Touch 'n Go eWallet",
+      summary:
+        "Touch 'n Go eWallet is a mobile wallet many people in Malaysia already use for everyday payments. On this website it is a named channel. It is not a promise that the wallet appears for every account.",
+      experience:
+        "A wallet payment usually means you confirm the amount in the wallet after the cashier has shown the channel. Read the recipient and the amount on both screens. This page does not draw the wallet's own screens, and it does not set a wallet limit.",
+      checks: [
+        "The cashier names Touch 'n Go before you open the wallet.",
+        "The amount in the wallet matches the amount you meant to send.",
+        "The recipient shown by the cashier is the recipient you are about to approve.",
+      ],
+      caution:
+        "If a message outside the cashier names a different person or a different wallet, stop. A missing Touch 'n Go option is not a reason to pay that person.",
+    },
+    {
+      name: "FPX",
+      summary:
+        "FPX is an online-banking payment route used in Malaysia. Choose it only when the cashier lists it, then complete the authentication your own bank asks for.",
+      experience:
+        "The bank screen is where the bank confirms the payment. Compare that amount with the cashier before you approve it, and keep the reference the bank gives you. This page does not list banks, fees, or a processing time.",
+      checks: [
+        "FPX is visible in this cashier session before you leave for the bank.",
+        "The amount on the bank screen is the amount on the cashier.",
+        "You can copy or save the bank transaction reference.",
+      ],
+      caution:
+        "Do not approve a bank screen whose amount or destination looks different from the cashier. This page does not name which banks participate.",
+    },
+    {
+      name: "GrabPay",
+      summary:
+        "GrabPay is a digital wallet. Whether you can use it for this payment is decided by the cashier list, not by the fact that the name appears on the public site.",
+      experience:
+        "Check the wallet balance only so you know the wallet can ask you to confirm. The confirmation and the later history belong to the wallet. This page does not state a balance rule or a fee.",
+      checks: [
+        "GrabPay is listed for this signed-in session.",
+        "The amount and the recipient match what the cashier displayed.",
+        "The wallet history and the cashier record point at the same reference.",
+      ],
+      caution:
+        "A GrabPay balance is not a reason to send money to a personal account the cashier did not name. If the channel is missing, use another listed method or wait.",
+    },
+    {
+      name: "DuitNow",
+      summary:
+        "DuitNow is Malaysia's payment network for transfers between participating accounts. The public M2 site names it. The cashier says whether that channel is open and which recipient details apply.",
+      experience:
+        "In daily life DuitNow can be reached through more than one banking or wallet path. This page does not decide which of those paths your cashier will show, and it does not publish a DuitNow ID.",
+      checks: [
+        "The recipient details on the cashier match the details you are about to approve.",
+        "The amount is the amount you intended.",
+        "The confirmation gives you a reference you can save.",
+      ],
+      caution:
+        "Do not copy a DuitNow ID from a chat message. If the channel is absent, choose another method the cashier lists.",
+    },
+  ],
+  chooseTitle: "How to choose the right payment channel",
+  chooseLead:
+    "Start from the cashier you see after signing in. A channel that is familiar in daily life is still unavailable when it is not on that list.",
+  choose: [
+    { title: "Check the cashier after signing in", text: "The list in that session is the list for the account. A public page can name four marks while the cashier shows fewer." },
+    { title: "Confirm the displayed payment channel", text: "Read the channel name before you leave the cashier. Do not assume the next screen is the wallet or bank you wanted." },
+    { title: "Check that the payment account belongs to you", text: "Top-ups and withdrawals should use an account in your own name. A friend's wallet can become the reason a later withdrawal pauses." },
+    { title: "Understand the instructions before confirming", text: "Read the recipient, the amount, and the steps the cashier is showing. If a step is unclear, stop and read it again." },
+    { title: "Ignore unofficial recipients", text: "Do not select an alternative recipient from an unofficial message. A chat, a comment, or a private number is not the cashier." },
+  ],
+  tableTitle: "A short comparison",
+  tableNote: "The table describes the kind of check each name suggests. It does not set a fee, a limit, a bank list, or a processing time.",
+  tableHeaders: ["Payment method", "General type", "What to verify"],
+  rows: [
+    { method: "Touch 'n Go", type: "E-wallet", verify: "Wallet and transaction details" },
+    { method: "FPX", type: "Online banking", verify: "Bank and payment confirmation" },
+    { method: "GrabPay", type: "E-wallet", verify: "Wallet and transaction details" },
+    { method: "DuitNow", type: "Payment network", verify: "Recipient and reference" },
+  ],
+  depositTitle: "How to complete a deposit",
+  depositLead:
+    "Four points of attention, in order. They are not a picture of a cashier screen, and they do not add a fee, a minimum, or a minute count.",
+  depositSteps: [
+    { title: "Sign in", text: "Access your account through the official login page. The form on this website only checks fields in the browser. The session itself starts in the player lobby." },
+    { title: "Open cashier", text: "Find the deposit section and check the available channels. Only a channel shown there is available for this account and this session." },
+    { title: "Verify details", text: "Review the displayed recipient, amount and instructions before authorising a transaction. If any of those differ from what you intended, do not approve it." },
+    { title: "Keep your reference", text: "Save the transaction confirmation and reference number. If you ask for help later, support can use the time, the amount, the channel, and that reference." },
+  ],
+  depositLink: "Read the top-up and withdrawal guide",
+  withdrawTitle: "Understanding withdrawal requirements",
+  withdrawLead:
+    "A withdrawal asks the cashier to send money to a destination you name. This page does not promise approval, a processing time, a minimum, a maximum, or a fee.",
+  withdraw: [
+    { title: "Use an account in your own name", text: "The destination should belong to you. Do not ask someone else to receive the money and pass it on." },
+    { title: "Review the withdrawal instructions", text: "Read the instructions displayed in the cashier before you submit. This page does not replace that screen." },
+    { title: "Check that your account details are correct", text: "Compare the name and the destination with what you meant to enter. A wrong detail is easier to stop before you submit than after." },
+    { title: "Keep the withdrawal reference", text: "Save the reference when the cashier shows it. The cashier record is the place to find it again." },
+    { title: "Ask official support when the status needs clarification", text: "If the status stops moving, contact support with the reference. Do not treat a quiet status as an approval or a refusal." },
+  ],
+  withdrawName:
+    "Account-name consistency matters because a destination in someone else's name can become the reason a withdrawal pauses. Sort the name before you submit. Nothing here guarantees that a matching name will be paid, or says how long a review takes.",
+  securityTitle: "Protect your payment information",
+  securityLead:
+    "These are habits for the moment you authorise a payment. They are not a security certification, and they do not change what your bank or wallet requires.",
+  security: [
+    { title: "Verify the recipient", text: "Always check the recipient information displayed by the official cashier. A similar name in a message is not the same check." },
+    { title: "Protect your OTP", text: "Never disclose one-time banking or wallet authentication codes. A person who says they will enter the code for you is asking for the payment itself." },
+    { title: "Never share passwords", text: "Support should never need your account password. The contact form on this website does not store one, and you should not type one into a chat." },
+    { title: "Keep transaction records", text: "Save your confirmation and transaction reference. A later question is much harder to answer from memory than from that record." },
+    { title: "Avoid unofficial payment instructions", text: "Do not transfer money based on unverified personal messages. The cashier is the instruction. A private account number sent beside it is a reason to stop." },
+    { title: "Verify before repeating", text: "If a payment is pending, check its status before attempting another transaction. A second attempt can become a second transfer." },
+  ],
+  issuesTitle: "Common payment issues and what to do",
+  issuesLead:
+    "Each note says what the situation usually means, what to look at, and a next step that stays with the official cashier or the official support channel.",
+  issueLabels: { happened: "What happened", check: "What to check", next: "Next step" },
+  issues: [
+    {
+      title: "Deposit pending",
+      happened: "The cashier still shows the deposit as pending. Pending means the status has not changed yet. It does not mean the money failed, and it does not mean it has been credited.",
+      check: "Open the cashier record and the history in the bank or wallet you used. Confirm the time, the amount, the channel, and the reference still match.",
+      next: "Keep the reference and wait for the status to change. Do not send a second payment for the same request.",
+    },
+    {
+      title: "Payment failed",
+      happened: "The cashier, the bank, or the wallet reports that the payment did not complete. A failed message is not proof by itself of whether the money left the account.",
+      check: "Look at the bank or wallet history and see whether the amount was actually deducted. Also read the status line in the cashier.",
+      next: "Try again only after you know the first amount did not leave, or after support has identified the original reference. Do not guess.",
+    },
+    {
+      title: "Deposit not reflected",
+      happened: "You authorised a payment, and the cashier balance or status does not yet show it. The two records can move at different moments.",
+      check: "Collect the time, the amount, the channel, and the transaction reference from the confirmation and from the cashier record.",
+      next: "Ask through the official support channel with those four details. Do not include a password or a one-time code.",
+    },
+    {
+      title: "Incorrect transaction amount",
+      happened: "The amount on the cashier, the bank, or the wallet is not the amount you intended. Approving it would send the amount on the screen, not the amount you remember.",
+      check: "Compare the displayed amount with the figure you meant to use. Check the recipient as well, because a wrong amount often arrives with a wrong destination.",
+      next: "Do not approve the transaction. Go back to the cashier and start again only if the new screen shows the amount you intend.",
+    },
+    {
+      title: "Withdrawal status not updating",
+      happened: "The withdrawal status has stayed on the same line. This page cannot tell you whether that line means a review, a queue, or a completed send.",
+      check: "Keep the withdrawal reference and note the time, the amount, the destination name, and the current status wording.",
+      next: "Contact official support and ask them to read that reference. Do not submit a second withdrawal to speed the first one up.",
+    },
+    {
+      title: "Payment method missing",
+      happened: "A channel you expected, such as Touch 'n Go, FPX, GrabPay, or DuitNow, is not on the cashier list. The public site can name a mark that this session does not offer.",
+      check: "Read the channels that are displayed. Sign in again only if you want to see whether the list refreshes. Do not assume a missing name is a broken button.",
+      next: "Use a channel the cashier is showing, or wait. Do not pay a person who offers to receive the money instead.",
+    },
+  ],
+  checkTitle: "Before you confirm a transaction",
+  checkLead:
+    "Tick these on this device while the cashier is open. The ticks stay in the browser. They are not sent anywhere, and they do not approve a payment.",
+  checks: [
+    { title: "Confirm the payment channel", text: "The name on the cashier is the channel you mean to use." },
+    { title: "Check the recipient details", text: "The recipient is the one displayed by the cashier, not one from a private message." },
+    { title: "Verify the amount", text: "The figure on the screen is the figure you intend to send." },
+    { title: "Check the account name", text: "The account you are using is in your own name." },
+    { title: "Read the cashier instructions", text: "You have read the steps on the cashier before you approve them." },
+    { title: "Keep the transaction reference", text: "You know where the confirmation and the reference will be saved." },
+    { title: "Never share OTPs or passwords", text: "You will not read a one-time code or a password aloud or type it into a chat." },
+  ],
+  faqTitle: "Payment questions",
+  faqLead: "These answers belong to this payment guide. If the player lobby shows a different channel or a different instruction, follow the lobby.",
+  faqs: [
+    { q: "Which payment methods are available on M2?", a: "The public pages name four marks: Touch 'n Go, FPX, GrabPay and DuitNow. Availability is narrower than that list. After you sign in, the cashier shows the channels for that account and that session. A mark that is missing there is not available for the payment you are making. This website does not add another method, and it does not set a fee or a limit." },
+    { q: "Can I use Touch 'n Go eWallet?", a: "You can use it when the signed-in cashier lists Touch 'n Go. The wallet should then ask you to confirm the amount and the recipient the cashier displayed. If the wallet shows a different amount, or a message outside the cashier names a different person, do not approve it. This page does not claim that every account sees the wallet." },
+    { q: "What is FPX?", a: "FPX is an online-banking payment route used in Malaysia. When the cashier lists it, you continue to your bank and complete the bank's own authentication. Check that the amount matches, and keep the bank reference. This page does not list participating banks, fees, or a processing time." },
+    { q: "Can I use GrabPay?", a: "Only when GrabPay is on the cashier list for this session. Confirm the amount in the wallet and keep the reference the wallet or the cashier shows. A GrabPay balance does not make a personal account a valid recipient. If the channel is absent, choose another listed method or wait." },
+    { q: "What is DuitNow?", a: "DuitNow is Malaysia's payment network for transfers between participating accounts. The public M2 site names it. The cashier decides whether the channel is open and which recipient details you should approve. Do not copy a DuitNow ID from an unofficial message. This page does not describe every DuitNow product as available on your account." },
+    { q: "Why is my preferred payment method missing?", a: "The cashier can show fewer channels than the four public marks. The shorter list is the one that applies. A missing channel is not something to fix by paying a person who wrote to you. You may sign out and back in if you want to see whether the list refreshes, then use a channel that is actually displayed." },
+    { q: "What should I do if my deposit is pending?", a: "Open the cashier record and the history in the bank or wallet you used. Keep the reference, the time, the amount, and the channel name together. Pending means you wait for that status to change. It does not mean the payment has failed, and it does not mean you should send the money again." },
+    { q: "Why must the payment account be in my own name?", a: "Top-ups and withdrawals are expected to move through an account in your name. A friend's wallet can look convenient and then become the reason a withdrawal pauses, because the names no longer match. Correct the destination before you submit. This page does not add a further withdrawal rule, and it does not promise that a matching name is paid." },
+    { q: "What information should I prepare when contacting support?", a: "Write the time, the amount, the channel name, and the transaction reference. Say whether you were depositing or withdrawing, and quote the status line as it reads now. Do not include your password, a one-time code, or a full card number. Organise that note on the Contact page, then send it on the official Telegram channel." },
+    { q: "Should I make another payment if the first transaction is pending?", a: "No. A second payment can become a second transfer. Check the bank or wallet history to see whether the first amount left the account. If the status stays still and you need a person to look at it, contact official support with the original reference instead of repeating the payment." },
+  ],
+  relatedTitle: "Related guides",
+  relatedLead: "These pages sit next to the cashier. None of them adds a fee, a processing time, or a channel the signed-in list does not show.",
+  related: [
+    { href: "/topup-withdrawal-guide", title: "Top-up and withdrawal guide", text: "The longer cashier walkthrough: how to read a status line, and what to keep when money moves.", link: "Read the guide" },
+    { href: "/faq", title: "FAQ", text: "Search published answers on registration, sign-in, games, and account safety, as well as the cashier.", link: "Open the FAQ" },
+    { href: "/contact-us", title: "Contact us", text: "Organise the time, amount, channel, and reference here. A person replies on the official Telegram channel.", link: "Contact us" },
+    { href: "/responsible-gaming", title: "Responsible gaming", text: "Decide the amount you can afford to lose before you fund an account. This page is not a spending target.", link: "Read the page" },
+  ],
+  ctaTitle: "Need help with a payment?",
+  ctaLead: "Prepare your transaction details and visit the Contact page to organise your question before using the official support channel.",
+  ctaContact: "Contact support",
+  ctaGuide: "Read top-up and withdrawal guide",
+  alts: {
+    hero: "A dark marble hotel counter at night with a face-down phone, a brass tray, and one amber lamp",
+    ewallet: "A black phone on walnut, its screen only a gold gradient with no icons",
+    banking: "A dark desk with a laptop showing a blurred amber screen, a closed notebook, and a brass pen",
+    tng: "A phone glowing gold on a car seat, seen through a rainy night window",
+    fpx: "An empty dark banking hall with smoked glass and one orange lamp",
+    grabpay: "A closed black courier bag and a face-down phone under an orange cafe lamp",
+    duitnow: "Two blank black cards and a soft square of warm light on black stone",
+    deposit: "A blank envelope placed on a dark counter beside a phone with an orange edge",
+    withdrawal: "Blank ledger pages, a gold clip, and a printer with a blank paper strip",
+    security: "A closed laptop, a brass padlock, and a key on black marble",
+    trouble: "A dark hourglass beside a phone showing one orange line and no text",
+    checklist: "Seven blank brass tokens in a row on black leather beside a fountain pen",
+    guide: "An open blank guidebook with a brass bookmark on a dark desk",
+    answers: "Three closed dark folders with gold edges and no labels",
+    desk: "A wall of small unlabelled mail slots lit by one orange lamp",
+    pause: "A closed phone and a small plant on a dusk windowsill",
+    cta: "A dark empty counter corridor ending in one orange doorway",
+  },
+};
+
+const zh: PaymentGuide = {
+  intro:
+    "本指南说明经常被提到的支付方式，包括 Touch 'n Go eWallet、FPX、GrabPay 和 DuitNow，以及实际的交易核对和支付安全建议。已登录的收银台决定其中哪些渠道是开放的。本网站不收取这笔款项。",
+  methodsCta: "查看支付方式",
+  guideCta: "阅读充值与提款指南",
+  logoNote: "这是 M2 网站上已经发布的标志。它不是合作关系的声明，也不表示该渠道在你的账户上开放。",
+  exploreTitle: "了解可用的支付方式",
+  exploreLead: "不同支付渠道的交易体验并不相同。已登录收银台里显示的选项，决定你的账户可以使用哪些方式。",
+  checksLabel: "需要核对的内容",
+  cautionLabel: "重要提醒",
+  methods: [
+    {
+      name: "Touch 'n Go eWallet",
+      summary: "Touch 'n Go eWallet 是许多马来西亚人日常付款时已经在用的手机钱包。在本网站上，它是一个被点名的渠道，并不是承诺每个账户都会看到这个钱包。",
+      experience: "钱包付款通常是指：收银台先显示该渠道，然后你在钱包里确认金额。请同时阅读两个屏幕上的收款方和金额。本页不绘制钱包自己的界面，也不设定钱包限额。",
+      checks: ["打开钱包之前，收银台已经写明 Touch 'n Go。", "钱包里的金额与你打算支付的金额一致。", "收银台显示的收款方，就是你即将确认的收款方。"],
+      caution: "如果收银台之外的消息写出了另一个人或另一个钱包，请停下来。没有出现 Touch 'n Go，并不是把钱付给那个人的理由。",
+    },
+    {
+      name: "FPX",
+      summary: "FPX 是马来西亚使用的网上银行支付途径。只有收银台列出它时才选择它，然后完成你自己的银行所要求的验证。",
+      experience: "银行页面是银行确认这笔付款的地方。批准前，把那里的金额与收银台对照，并保留银行给出的参考编号。本页不列出银行、费用或处理时间。",
+      checks: ["离开收银台去银行之前，这次会话里能看到 FPX。", "银行页面上的金额与收银台一致。", "你能复制或保存银行的交易参考编号。"],
+      caution: "如果银行页面上的金额或收款目的地与收银台不同，不要批准。本页不点名哪些银行参加。",
+    },
+    {
+      name: "GrabPay",
+      summary: "GrabPay 是一个数字钱包。这次付款能不能用它，由收银台列表决定，而不是由公开网站出现了这个名称来决定。",
+      experience: "查看钱包余额，只是为了知道钱包能否请你确认。确认记录和之后的历史属于钱包。本页不规定余额规则，也不规定费用。",
+      checks: ["这次已登录的会话列出了 GrabPay。", "金额和收款方与收银台所显示的一致。", "钱包历史和收银台记录指向同一个参考编号。"],
+      caution: "有 GrabPay 余额，并不是把钱转到收银台没有写出的个人账户的理由。如果没有这个渠道，请使用已列出的其他方式，或者等待。",
+    },
+    {
+      name: "DuitNow",
+      summary: "DuitNow 是马来西亚在参与账户之间转账的支付网络。M2 公开网站点了这个名称。收银台会说明该渠道是否开放，以及适用哪些收款资料。",
+      experience: "在日常生活中，DuitNow 可以经过不止一条银行或钱包路径。本页不决定你的收银台会显示哪一条，也不公布 DuitNow 识别号。",
+      checks: ["收银台上的收款资料与你即将批准的资料一致。", "金额是你打算支付的金额。", "确认信息里有一个可以保存的参考编号。"],
+      caution: "不要从聊天消息里复制 DuitNow 识别号。如果没有这个渠道，请选择收银台列出的其他方式。",
+    },
+  ],
+  chooseTitle: "如何选择合适的支付渠道",
+  chooseLead: "从登录之后看到的收银台开始。日常生活中熟悉的渠道，只要不在那份列表上，这次仍然不可用。",
+  choose: [
+    { title: "登录后先看收银台", text: "该次会话中的列表就是这个账户的列表。公开页面可以写出四个标志，而收银台可以更少。" },
+    { title: "确认所显示的支付渠道", text: "离开收银台之前先读渠道名称。不要假定下一屏就是你想要的钱包或银行。" },
+    { title: "确认付款账户属于你本人", text: "充值和提款应使用本人名下的账户。朋友的钱包随后可能成为提款暂停的原因。" },
+    { title: "确认前先读懂说明", text: "阅读收银台正在显示的收款方、金额和步骤。如果某一步不清楚，停下来再读一次。" },
+    { title: "不要理会非官方收款方", text: "不要根据非官方消息改选另一个收款方。聊天、评论或私人号码都不是收银台。" },
+  ],
+  tableTitle: "简要对照",
+  tableNote: "这张表说明每个名称对应哪一种核对。它不设定费用、限额、银行名单或处理时间。",
+  tableHeaders: ["支付方式", "一般类型", "需要核对的内容"],
+  rows: [
+    { method: "Touch 'n Go", type: "电子钱包", verify: "钱包与交易资料" },
+    { method: "FPX", type: "网上银行", verify: "银行与付款确认" },
+    { method: "GrabPay", type: "电子钱包", verify: "钱包与交易资料" },
+    { method: "DuitNow", type: "支付网络", verify: "收款方与参考编号" },
+  ],
+  depositTitle: "如何完成充值",
+  depositLead: "按顺序注意四件事。它们不是收银台界面的截图，也不另加费用、最低金额或分钟数。",
+  depositSteps: [
+    { title: "登录", text: "通过官方登录页面进入账户。本网站上的表单只在浏览器里检查栏位。会话本身在玩家大厅里开始。" },
+    { title: "打开收银台", text: "找到充值部分，并查看可用渠道。只有那里显示的渠道，才适用于这个账户和这次会话。" },
+    { title: "核对资料", text: "在授权交易之前，核对所显示的收款方、金额和说明。其中任何一项与你的意图不同，都不要批准。" },
+    { title: "保留参考编号", text: "保存交易确认和参考编号。如果以后需要询问，支持人员可以使用时间、金额、渠道和这个编号。" },
+  ],
+  depositLink: "阅读充值与提款指南",
+  withdrawTitle: "理解提款要求",
+  withdrawLead: "提款是请收银台把钱发到你写下的目的地。本页不承诺批准、处理时间、最低额、最高额或费用。",
+  withdraw: [
+    { title: "使用本人名下的账户", text: "目的地应当属于你。不要请别人代收后再转交给你。" },
+    { title: "阅读提款说明", text: "提交前阅读收银台显示的说明。本页不能代替那个画面。" },
+    { title: "核对账户资料是否正确", text: "把姓名和目的地与你打算填写的内容对照。提交前停下来，比提交后更容易。" },
+    { title: "保留提款参考编号", text: "收银台显示参考编号时就保存它。收银台记录是以后再找到它的地方。" },
+    { title: "状态需要说明时联系官方支持", text: "如果状态不再变化，请带上参考编号联系支持。不要把静止的状态当成批准或拒绝。" },
+  ],
+  withdrawName: "账户姓名一致很重要，因为目的地在别人名下时，提款可能因此暂停。提交前先处理姓名。这里并不保证姓名一致就一定会付款，也不说明审核需要多久。",
+  securityTitle: "保护你的支付信息",
+  securityLead: "这些是你授权付款时的习惯。它们不是安全认证，也不改变银行或钱包自己的要求。",
+  security: [
+    { title: "核对收款方", text: "始终核对官方收银台所显示的收款资料。消息里一个相近的名字，并不是同一种核对。" },
+    { title: "保护一次性验证码", text: "不要透露银行或钱包的一次性验证码。对方说可以替你输入验证码，等于在索取这笔付款本身。" },
+    { title: "不要分享密码", text: "支持人员绝不需要你的账户密码。本网站的联系表单不会保存密码，也不要在聊天里输入密码。" },
+    { title: "保留交易记录", text: "保存确认信息和交易参考编号。以后的问题靠记录来回答，会比靠记忆容易得多。" },
+    { title: "避开非官方付款说明", text: "不要根据未经核实的私人消息转账。收银台才是说明。旁边另发来的私人账号，是停下来的理由。" },
+    { title: "重复之前先核对", text: "如果付款仍在处理中，先查看状态，再决定是否另做一笔。第二次尝试可能变成第二笔转账。" },
+  ],
+  issuesTitle: "常见支付问题以及可以怎么做",
+  issuesLead: "每条说明这种情况通常是什么意思、要查看什么，以及下一步如何留在官方收银台或官方支持渠道里。",
+  issueLabels: { happened: "发生了什么", check: "要核对什么", next: "下一步" },
+  issues: [
+    {
+      title: "充值仍在处理中",
+      happened: "收银台仍把这笔充值显示为处理中。处理中表示状态还没有变化。它不表示款项失败，也不表示已经入账。",
+      check: "打开收银台记录，以及你所使用的银行或钱包历史。确认时间、金额、渠道和参考编号仍然一致。",
+      next: "保留参考编号，等待状态变化。不要为同一请求再付一笔。",
+    },
+    {
+      title: "付款失败",
+      happened: "收银台、银行或钱包提示付款没有完成。失败提示本身不能证明钱是否已经离开账户。",
+      check: "查看银行或钱包历史，确认金额是否真的被扣。同时阅读收银台的状态行。",
+      next: "只有在确认第一笔没有离开，或支持人员已经识别原来的参考编号之后，才再次尝试。不要猜测。",
+    },
+    {
+      title: "充值尚未显示",
+      happened: "你已经授权付款，但收银台的余额或状态还没有显示它。两处记录不一定同时更新。",
+      check: "从确认信息和收银台记录里收集时间、金额、渠道和交易参考编号。",
+      next: "带着这四项资料通过官方支持渠道询问。不要附上密码或一次性验证码。",
+    },
+    {
+      title: "交易金额不正确",
+      happened: "收银台、银行或钱包上的金额不是你打算支付的金额。批准之后发出的是屏幕上的金额，不是你记得的金额。",
+      check: "把所显示的金额与你打算使用的数字对照。同时核对收款方，因为错误的金额常常和错误的目的地一起出现。",
+      next: "不要批准这笔交易。回到收银台，只有新的画面显示你打算的金额时才重新开始。",
+    },
+    {
+      title: "提款状态没有更新",
+      happened: "提款状态一直停在同一行。本页无法判断这一行表示审核、排队，还是已经发出。",
+      check: "保留提款参考编号，并记下时间、金额、目的地姓名和当前的状态文字。",
+      next: "联系官方支持，请对方查看这个参考编号。不要为了加快第一笔而再提交一次提款。",
+    },
+    {
+      title: "没有看到某种支付方式",
+      happened: "你预期的渠道，例如 Touch 'n Go、FPX、GrabPay 或 DuitNow，不在收银台列表上。公开网站可以点出一个本次会话并不提供的标志。",
+      check: "阅读当前显示的渠道。只有在你想看列表是否刷新时才重新登录。不要把缺少的名称当成一个坏掉的按钮。",
+      next: "使用收银台正在显示的渠道，或者等待。不要把钱付给主动提出代收的人。",
+    },
+  ],
+  checkTitle: "确认交易之前",
+  checkLead: "收银台开着时，可以在这台设备上勾选。勾选留在浏览器里。它们不会被发送，也不会批准一笔付款。",
+  checks: [
+    { title: "确认支付渠道", text: "收银台上的名称就是你打算使用的渠道。" },
+    { title: "核对收款资料", text: "收款方是收银台显示的那一个，而不是私人消息里的那一个。" },
+    { title: "核对金额", text: "屏幕上的数字就是你打算支付的数字。" },
+    { title: "核对账户姓名", text: "你正在使用的账户在你本人名下。" },
+    { title: "阅读收银台说明", text: "批准之前，你已经读过收银台上的步骤。" },
+    { title: "保留交易参考编号", text: "你知道确认信息和参考编号会保存在哪里。" },
+    { title: "绝不分享验证码或密码", text: "你不会把一次性验证码或密码读出来，也不会输入到聊天里。" },
+  ],
+  faqTitle: "支付问题",
+  faqLead: "这些回答属于本支付指南。如果玩家大厅显示不同的渠道或不同的说明，以大厅为准。",
+  faqs: [
+    { q: "M2 可以使用哪些支付方式？", a: "公开页面点出四个标志：Touch 'n Go、FPX、GrabPay 和 DuitNow。实际可用范围比这份名单更窄。登录之后，收银台显示的是该账户、该次会话的渠道。那里没有的标志，就不能用于你正在进行的付款。本网站不另加方式，也不设定费用或限额。" },
+    { q: "我可以使用 Touch 'n Go eWallet 吗？", a: "当已登录的收银台列出 Touch 'n Go 时可以使用。钱包随后应请你确认收银台所显示的金额和收款方。如果钱包显示的金额不同，或收银台之外的消息写出了另一个人，不要批准。本页不声称每个账户都能看到这个钱包。" },
+    { q: "什么是 FPX？", a: "FPX 是马来西亚使用的网上银行支付途径。收银台列出它时，你继续到自己的银行，完成银行自己的验证。请核对金额是否一致，并保留银行参考编号。本页不列出参与银行、费用或处理时间。" },
+    { q: "我可以使用 GrabPay 吗？", a: "只有这次会话的收银台列出 GrabPay 时才可以。在钱包里确认金额，并保留钱包或收银台显示的参考编号。有 GrabPay 余额，并不会使个人账户成为有效收款方。如果没有这个渠道，请选择已列出的其他方式，或者等待。" },
+    { q: "什么是 DuitNow？", a: "DuitNow 是马来西亚在参与账户之间转账的支付网络。M2 公开网站点了这个名称。收银台决定渠道是否开放，以及你应当批准哪些收款资料。不要从非官方消息复制 DuitNow 识别号。本页不把每一种 DuitNow 产品都说成你的账户可以使用。" },
+    { q: "为什么我偏好的支付方式没有出现？", a: "收银台可以比四个公开标志更少。较短的那份列表才适用。缺少某个渠道，不能靠把钱付给写信来的人来解决。如果你想看列表是否刷新，可以退出后重新登录，然后使用实际显示的渠道。" },
+    { q: "充值仍在处理中时应该怎么做？", a: "打开收银台记录，以及你所使用的银行或钱包历史。把参考编号、时间、金额和渠道名称放在一起。处理中表示你要等待状态变化。它不表示付款已经失败，也不表示你应该再付一次。" },
+    { q: "为什么付款账户必须在本人名下？", a: "充值和提款应按你本人名下的账户进行。朋友的钱包看起来方便，随后却可能因为姓名不再一致而使提款暂停。提交前先改正目的地。本页不另加提款规则，也不承诺姓名一致就一定会付款。" },
+    { q: "联系支持时应该准备哪些资料？", a: "写下时间、金额、渠道名称和交易参考编号。说明你当时是在充值还是提款，并照抄当前的状态行。不要附上密码、一次性验证码或完整卡号。先在联系页面整理这段说明，再发到官方 Telegram 频道。" },
+    { q: "第一笔交易仍在处理中时，应该再付一次吗？", a: "不应该。第二笔付款可能变成第二笔转账。先看银行或钱包历史，确认第一笔金额是否已经离开账户。如果状态一直不动，而你需要有人查看，请带着原来的参考编号联系官方支持，而不是重复付款。" },
+  ],
+  relatedTitle: "相关指南",
+  relatedLead: "这些页面和收银台放在一起看。它们都不会另加费用、处理时间，或已登录列表里没有的渠道。",
+  related: [
+    { href: "/topup-withdrawal-guide", title: "充值与提款指南", text: "更完整的收银台走读：如何阅读状态行，以及款项移动时要保留什么。", link: "阅读指南" },
+    { href: "/faq", title: "常见问题", text: "搜索已发布的回答，涵盖注册、登录、游戏、账户安全，以及收银台。", link: "打开常见问题" },
+    { href: "/contact-us", title: "联系我们", text: "在这里整理时间、金额、渠道和参考编号。由官方 Telegram 频道回复。", link: "联系我们" },
+    { href: "/responsible-gaming", title: "负责任游戏", text: "在为账户加款之前，先决定你能承受损失的金额。本页不是消费目标。", link: "阅读该页" },
+  ],
+  ctaTitle: "支付方面需要帮助吗？",
+  ctaLead: "先准备交易资料，再到联系页面整理问题，然后使用官方支持渠道。",
+  ctaContact: "联系支持",
+  ctaGuide: "阅读充值与提款指南",
+  alts: {
+    hero: "夜间深色大理石酒店柜台，一部背面朝上的手机、一个黄铜托盘和一盏琥珀色灯",
+    ewallet: "胡桃木上的一部黑手机，屏幕只有金色渐变，没有图标",
+    banking: "深色书桌上的笔记本电脑，屏幕是模糊的琥珀色，旁边有合上的笔记本和黄铜笔",
+    tng: "雨夜车窗里，座椅上一部发着金光的手机",
+    fpx: "空无一人的深色银行大厅，雾面玻璃和一盏橙色灯",
+    grabpay: "橙色咖啡馆吊灯下，一只合上的黑色递送包和一部背面朝上的手机",
+    duitnow: "黑石上两张空白黑卡，以及一块柔和的方形暖光",
+    deposit: "深色柜台上一个空白信封，旁边是边缘发着橙光的手机",
+    withdrawal: "空白账页、一只金夹，以及吐出空白纸条的打印机",
+    security: "合上的笔记本电脑、一把黄铜挂锁和一把钥匙，放在黑色大理石上",
+    trouble: "深色沙漏旁边一部手机，屏幕上只有一条橙色线，没有文字",
+    checklist: "黑色皮革上排成一列的七枚空白黄铜圆片，旁边一支钢笔",
+    guide: "深色书桌上翻开的空白指南，夹着黄铜书签",
+    answers: "三个合上的深色文件夹，边缘是金色，没有标签",
+    desk: "一排没有标签的小信格，由一盏橙色灯照着",
+    pause: "黄昏窗台上一部合上的手机和一株小植物",
+    cta: "空着的深色柜台长廊，尽头是一扇橙色的门",
+  },
+};
+
+const ms: PaymentGuide = {
+  intro:
+    "Panduan ini menerangkan kaedah pembayaran yang sering dirujuk, termasuk Touch 'n Go eWallet, FPX, GrabPay dan DuitNow, bersama semakan transaksi yang praktikal dan nasihat keselamatan pembayaran. Juruwang yang sudah log masuk menentukan saluran mana yang terbuka. Laman ini tidak menerima bayaran itu.",
+  methodsCta: "Terokai kaedah pembayaran",
+  guideCta: "Baca panduan tambah nilai dan pengeluaran",
+  logoNote: "Ini tanda yang sudah diterbitkan di laman M2. Ia bukan dakwaan perkongsian, dan ia tidak bermakna saluran itu terbuka pada akaun anda.",
+  exploreTitle: "Terokai kaedah pembayaran yang tersedia",
+  exploreLead:
+    "Saluran pembayaran yang berbeza memberi pengalaman transaksi yang berbeza. Pilihan yang dipaparkan dalam juruwang yang sudah log masuk menentukan kaedah yang tersedia untuk akaun anda.",
+  checksLabel: "Perkara untuk disemak",
+  cautionLabel: "Langkah berjaga-jaga",
+  methods: [
+    {
+      name: "Touch 'n Go eWallet",
+      summary:
+        "Touch 'n Go eWallet ialah dompet telefon yang sudah digunakan ramai orang di Malaysia untuk bayaran harian. Di laman ini ia ialah saluran yang dinamakan. Ia bukan janji bahawa dompet itu muncul untuk setiap akaun.",
+      experience:
+        "Bayaran dompet biasanya bermakna anda mengesahkan jumlah dalam dompet selepas juruwang menunjukkan saluran itu. Baca penerima dan jumlah pada kedua-dua skrin. Halaman ini tidak melukis skrin dompet, dan tidak menetapkan had dompet.",
+      checks: [
+        "Juruwang menamakan Touch 'n Go sebelum anda membuka dompet.",
+        "Jumlah dalam dompet sama dengan jumlah yang anda mahu hantar.",
+        "Penerima yang ditunjukkan juruwang ialah penerima yang akan anda luluskan.",
+      ],
+      caution:
+        "Jika mesej di luar juruwang menamakan orang lain atau dompet lain, berhenti. Pilihan Touch 'n Go yang tiada bukan alasan untuk membayar orang itu.",
+    },
+    {
+      name: "FPX",
+      summary:
+        "FPX ialah laluan pembayaran perbankan dalam talian yang digunakan di Malaysia. Pilihnya hanya apabila juruwang menyenaraikannya, kemudian lengkapkan pengesahan yang diminta bank anda sendiri.",
+      experience:
+        "Skrin bank ialah tempat bank mengesahkan bayaran. Bandingkan jumlah itu dengan juruwang sebelum anda meluluskannya, dan simpan rujukan yang diberikan bank. Halaman ini tidak menyenaraikan bank, yuran atau masa pemprosesan.",
+      checks: [
+        "FPX kelihatan dalam sesi juruwang ini sebelum anda pergi ke bank.",
+        "Jumlah pada skrin bank ialah jumlah pada juruwang.",
+        "Anda boleh salin atau simpan rujukan transaksi bank.",
+      ],
+      caution:
+        "Jangan luluskan skrin bank yang jumlah atau destinasi kelihatan berbeza daripada juruwang. Halaman ini tidak menamakan bank yang mengambil bahagian.",
+    },
+    {
+      name: "GrabPay",
+      summary:
+        "GrabPay ialah dompet digital. Sama ada anda boleh menggunakannya untuk bayaran ini diputuskan oleh senarai juruwang, bukan oleh nama yang muncul di laman awam.",
+      experience:
+        "Semak baki dompet hanya untuk mengetahui sama ada dompet boleh meminta anda mengesahkan. Pengesahan dan sejarah kemudian milik dompet. Halaman ini tidak menyatakan peraturan baki atau yuran.",
+      checks: [
+        "GrabPay disenaraikan untuk sesi yang sudah log masuk ini.",
+        "Jumlah dan penerima sepadan dengan apa yang dipaparkan juruwang.",
+        "Sejarah dompet dan rekod juruwang menunjuk ke rujukan yang sama.",
+      ],
+      caution:
+        "Baki GrabPay bukan alasan untuk menghantar wang ke akaun peribadi yang tidak dinamakan juruwang. Jika saluran tiada, guna kaedah lain yang disenaraikan atau tunggu.",
+    },
+    {
+      name: "DuitNow",
+      summary:
+        "DuitNow ialah rangkaian pembayaran Malaysia untuk pindahan antara akaun yang mengambil bahagian. Laman awam M2 menamakannya. Juruwang menyatakan sama ada saluran itu terbuka dan butiran penerima mana yang terpakai.",
+      experience:
+        "Dalam kehidupan harian DuitNow boleh dicapai melalui lebih daripada satu laluan bank atau dompet. Halaman ini tidak memutuskan laluan mana yang akan ditunjukkan juruwang anda, dan tidak menerbitkan ID DuitNow.",
+      checks: [
+        "Butiran penerima pada juruwang sepadan dengan butiran yang akan anda luluskan.",
+        "Jumlah ialah jumlah yang anda maksudkan.",
+        "Pengesahan memberi anda rujukan yang boleh disimpan.",
+      ],
+      caution: "Jangan salin ID DuitNow daripada mesej sembang. Jika saluran tiada, pilih kaedah lain yang disenaraikan juruwang.",
+    },
+  ],
+  chooseTitle: "Cara memilih saluran pembayaran yang sesuai",
+  chooseLead:
+    "Mulakan dengan juruwang yang anda lihat selepas log masuk. Saluran yang biasa dalam kehidupan harian tetap tidak tersedia apabila ia tiada dalam senarai itu.",
+  choose: [
+    { title: "Semak juruwang selepas log masuk", text: "Senarai dalam sesi itu ialah senarai untuk akaun tersebut. Laman awam boleh menamakan empat tanda sementara juruwang menunjukkan lebih sedikit." },
+    { title: "Sahkan saluran pembayaran yang dipaparkan", text: "Baca nama saluran sebelum anda meninggalkan juruwang. Jangan anggap skrin seterusnya ialah dompet atau bank yang anda mahu." },
+    { title: "Pastikan akaun pembayaran milik anda", text: "Tambah nilai dan pengeluaran patut menggunakan akaun atas nama anda sendiri. Dompet rakan boleh menjadi sebab pengeluaran kemudian berhenti seketika." },
+    { title: "Fahami arahan sebelum mengesahkan", text: "Baca penerima, jumlah dan langkah yang ditunjukkan juruwang. Jika satu langkah tidak jelas, berhenti dan baca sekali lagi." },
+    { title: "Abaikan penerima tidak rasmi", text: "Jangan pilih penerima lain daripada mesej tidak rasmi. Sembang, komen atau nombor peribadi bukan juruwang." },
+  ],
+  tableTitle: "Perbandingan ringkas",
+  tableNote: "Jadual ini menerangkan jenis semakan yang dicadangkan oleh setiap nama. Ia tidak menetapkan yuran, had, senarai bank atau masa pemprosesan.",
+  tableHeaders: ["Kaedah pembayaran", "Jenis umum", "Perkara untuk disahkan"],
+  rows: [
+    { method: "Touch 'n Go", type: "E-dompet", verify: "Butiran dompet dan transaksi" },
+    { method: "FPX", type: "Perbankan dalam talian", verify: "Bank dan pengesahan bayaran" },
+    { method: "GrabPay", type: "E-dompet", verify: "Butiran dompet dan transaksi" },
+    { method: "DuitNow", type: "Rangkaian pembayaran", verify: "Penerima dan rujukan" },
+  ],
+  depositTitle: "Cara melengkapkan tambah nilai",
+  depositLead:
+    "Empat perkara untuk diberi perhatian, mengikut urutan. Ia bukan gambar skrin juruwang, dan tidak menambah yuran, minimum atau kiraan minit.",
+  depositSteps: [
+    { title: "Log masuk", text: "Akses akaun anda melalui halaman log masuk rasmi. Borang di laman ini hanya menyemak medan dalam pelayar. Sesi itu sendiri bermula dalam lobi pemain." },
+    { title: "Buka juruwang", text: "Cari bahagian tambah nilai dan semak saluran yang tersedia. Hanya saluran yang ditunjukkan di situ tersedia untuk akaun ini dan sesi ini." },
+    { title: "Sahkan butiran", text: "Semak penerima, jumlah dan arahan yang dipaparkan sebelum membenarkan transaksi. Jika mana-mana satu berbeza daripada yang anda maksudkan, jangan luluskan." },
+    { title: "Simpan rujukan anda", text: "Simpan pengesahan transaksi dan nombor rujukan. Jika anda meminta bantuan kemudian, sokongan boleh menggunakan masa, jumlah, saluran dan rujukan itu." },
+  ],
+  depositLink: "Baca panduan tambah nilai dan pengeluaran",
+  withdrawTitle: "Memahami keperluan pengeluaran",
+  withdrawLead:
+    "Pengeluaran meminta juruwang menghantar wang ke destinasi yang anda namakan. Halaman ini tidak menjanjikan kelulusan, masa pemprosesan, minimum, maksimum atau yuran.",
+  withdraw: [
+    { title: "Gunakan akaun atas nama anda sendiri", text: "Destinasi patut milik anda. Jangan minta orang lain menerima wang itu dan menyerahkannya." },
+    { title: "Semak arahan pengeluaran", text: "Baca arahan yang dipaparkan dalam juruwang sebelum anda hantar. Halaman ini tidak menggantikan skrin itu." },
+    { title: "Pastikan butiran akaun anda betul", text: "Bandingkan nama dan destinasi dengan apa yang anda mahu masukkan. Lebih mudah berhenti sebelum menghantar daripada selepasnya." },
+    { title: "Simpan rujukan pengeluaran", text: "Simpan rujukan apabila juruwang menunjukkannya. Rekod juruwang ialah tempat untuk mencarinya semula." },
+    { title: "Tanya sokongan rasmi jika status perlu penjelasan", text: "Jika status berhenti bergerak, hubungi sokongan dengan rujukan itu. Jangan anggap status yang senyap sebagai kelulusan atau penolakan." },
+  ],
+  withdrawName:
+    "Kekonsistenan nama akaun penting kerana destinasi atas nama orang lain boleh menjadi sebab pengeluaran berhenti seketika. Susun nama sebelum anda hantar. Tiada apa di sini yang menjamin nama yang sepadan akan dibayar, atau menyatakan berapa lama semakan mengambil masa.",
+  securityTitle: "Lindungi maklumat pembayaran anda",
+  securityLead:
+    "Ini ialah tabiat pada saat anda membenarkan bayaran. Ia bukan pensijilan keselamatan, dan tidak mengubah apa yang diminta bank atau dompet anda.",
+  security: [
+    { title: "Sahkan penerima", text: "Sentiasa semak maklumat penerima yang dipaparkan oleh juruwang rasmi. Nama yang hampir serupa dalam mesej bukan semakan yang sama." },
+    { title: "Lindungi kod sekali guna", text: "Jangan dedahkan kod pengesahan sekali guna bank atau dompet. Orang yang berkata mereka akan memasukkan kod itu untuk anda sedang meminta bayaran itu sendiri." },
+    { title: "Jangan kongsi kata laluan", text: "Sokongan tidak pernah memerlukan kata laluan akaun anda. Borang hubungi di laman ini tidak menyimpannya, dan anda tidak patut menaipnya dalam sembang." },
+    { title: "Simpan rekod transaksi", text: "Simpan pengesahan dan rujukan transaksi anda. Soalan kemudian jauh lebih sukar dijawab daripada ingatan berbanding daripada rekod itu." },
+    { title: "Elakkan arahan pembayaran tidak rasmi", text: "Jangan pindahkan wang berdasarkan mesej peribadi yang tidak disahkan. Juruwang ialah arahan itu. Nombor akaun peribadi yang dihantar di sebelahnya ialah alasan untuk berhenti." },
+    { title: "Sahkan sebelum mengulang", text: "Jika bayaran masih menunggu, semak statusnya sebelum mencuba transaksi lain. Percubaan kedua boleh menjadi pindahan kedua." },
+  ],
+  issuesTitle: "Masalah pembayaran yang biasa dan apa yang perlu dibuat",
+  issuesLead:
+    "Setiap nota menyatakan apa yang biasanya dimaksudkan oleh keadaan itu, apa yang perlu dilihat, dan langkah seterusnya yang kekal dengan juruwang rasmi atau saluran sokongan rasmi.",
+  issueLabels: { happened: "Apa yang berlaku", check: "Apa yang perlu disemak", next: "Langkah seterusnya" },
+  issues: [
+    {
+      title: "Tambah nilai masih menunggu",
+      happened: "Juruwang masih menunjukkan tambah nilai sebagai menunggu. Menunggu bermakna status belum berubah. Ia tidak bermakna wang gagal, dan tidak bermakna ia sudah dikreditkan.",
+      check: "Buka rekod juruwang dan sejarah dalam bank atau dompet yang anda guna. Sahkan masa, jumlah, saluran dan rujukan masih sepadan.",
+      next: "Simpan rujukan dan tunggu status berubah. Jangan hantar bayaran kedua untuk permintaan yang sama.",
+    },
+    {
+      title: "Bayaran gagal",
+      happened: "Juruwang, bank atau dompet melaporkan bayaran tidak selesai. Mesej gagal dengan sendirinya bukan bukti sama ada wang sudah meninggalkan akaun.",
+      check: "Lihat sejarah bank atau dompet dan semak sama ada jumlah benar-benar ditolak. Baca juga baris status dalam juruwang.",
+      next: "Cuba lagi hanya selepas anda tahu jumlah pertama tidak keluar, atau selepas sokongan mengenal pasti rujukan asal. Jangan meneka.",
+    },
+    {
+      title: "Tambah nilai belum kelihatan",
+      happened: "Anda sudah membenarkan bayaran, dan baki atau status juruwang belum menunjukkannya. Dua rekod itu boleh bergerak pada masa yang berbeza.",
+      check: "Kumpulkan masa, jumlah, saluran dan rujukan transaksi daripada pengesahan dan daripada rekod juruwang.",
+      next: "Tanya melalui saluran sokongan rasmi dengan empat butiran itu. Jangan sertakan kata laluan atau kod sekali guna.",
+    },
+    {
+      title: "Jumlah transaksi tidak betul",
+      happened: "Jumlah pada juruwang, bank atau dompet bukan jumlah yang anda maksudkan. Meluluskannya akan menghantar jumlah pada skrin, bukan jumlah yang anda ingat.",
+      check: "Bandingkan jumlah yang dipaparkan dengan angka yang anda mahu gunakan. Semak penerima juga, kerana jumlah yang salah sering datang bersama destinasi yang salah.",
+      next: "Jangan luluskan transaksi. Kembali ke juruwang dan mulakan semula hanya jika skrin baharu menunjukkan jumlah yang anda maksudkan.",
+    },
+    {
+      title: "Status pengeluaran tidak dikemas kini",
+      happened: "Status pengeluaran kekal pada baris yang sama. Halaman ini tidak dapat memberitahu anda sama ada baris itu bermakna semakan, barisan atau penghantaran yang selesai.",
+      check: "Simpan rujukan pengeluaran dan catat masa, jumlah, nama destinasi serta perkataan status semasa.",
+      next: "Hubungi sokongan rasmi dan minta mereka membaca rujukan itu. Jangan hantar pengeluaran kedua untuk mempercepatkan yang pertama.",
+    },
+    {
+      title: "Kaedah pembayaran tiada",
+      happened: "Saluran yang anda jangkakan, seperti Touch 'n Go, FPX, GrabPay atau DuitNow, tiada dalam senarai juruwang. Laman awam boleh menamakan tanda yang tidak ditawarkan oleh sesi ini.",
+      check: "Baca saluran yang dipaparkan. Log masuk semula hanya jika anda mahu melihat sama ada senarai disegarkan. Jangan anggap nama yang tiada sebagai butang yang rosak.",
+      next: "Gunakan saluran yang sedang ditunjukkan juruwang, atau tunggu. Jangan bayar seseorang yang menawarkan untuk menerima wang itu bagi pihak anda.",
+    },
+  ],
+  checkTitle: "Sebelum anda mengesahkan transaksi",
+  checkLead:
+    "Tanda perkara ini pada peranti ini semasa juruwang terbuka. Tanda kekal dalam pelayar. Ia tidak dihantar ke mana-mana, dan tidak meluluskan bayaran.",
+  checks: [
+    { title: "Sahkan saluran pembayaran", text: "Nama pada juruwang ialah saluran yang anda mahu gunakan." },
+    { title: "Semak butiran penerima", text: "Penerima ialah yang dipaparkan juruwang, bukan yang datang daripada mesej peribadi." },
+    { title: "Sahkan jumlah", text: "Angka pada skrin ialah angka yang anda mahu hantar." },
+    { title: "Semak nama akaun", text: "Akaun yang anda gunakan adalah atas nama anda sendiri." },
+    { title: "Baca arahan juruwang", text: "Anda sudah membaca langkah pada juruwang sebelum meluluskannya." },
+    { title: "Simpan rujukan transaksi", text: "Anda tahu di mana pengesahan dan rujukan akan disimpan." },
+    { title: "Jangan kongsi kod sekali guna atau kata laluan", text: "Anda tidak akan membaca kod sekali guna atau kata laluan dengan kuat, atau menaipnya dalam sembang." },
+  ],
+  faqTitle: "Soalan pembayaran",
+  faqLead: "Jawapan ini milik panduan pembayaran ini. Jika lobi pemain menunjukkan saluran atau arahan yang berbeza, ikut lobi.",
+  faqs: [
+    { q: "Kaedah pembayaran mana yang tersedia di M2?", a: "Halaman awam menamakan empat tanda: Touch 'n Go, FPX, GrabPay dan DuitNow. Ketersediaan lebih sempit daripada senarai itu. Selepas anda log masuk, juruwang menunjukkan saluran untuk akaun itu dan sesi itu. Tanda yang tiada di situ tidak tersedia untuk bayaran yang sedang anda buat. Laman ini tidak menambah kaedah lain, dan tidak menetapkan yuran atau had." },
+    { q: "Bolehkah saya menggunakan Touch 'n Go eWallet?", a: "Anda boleh menggunakannya apabila juruwang yang sudah log masuk menyenaraikan Touch 'n Go. Dompet kemudian patut meminta anda mengesahkan jumlah dan penerima yang dipaparkan juruwang. Jika dompet menunjukkan jumlah yang berbeza, atau mesej di luar juruwang menamakan orang lain, jangan luluskan. Halaman ini tidak mendakwa setiap akaun melihat dompet itu." },
+    { q: "Apakah FPX?", a: "FPX ialah laluan pembayaran perbankan dalam talian yang digunakan di Malaysia. Apabila juruwang menyenaraikannya, anda terus ke bank anda dan melengkapkan pengesahan bank itu sendiri. Semak jumlah sepadan, dan simpan rujukan bank. Halaman ini tidak menyenaraikan bank yang mengambil bahagian, yuran atau masa pemprosesan." },
+    { q: "Bolehkah saya menggunakan GrabPay?", a: "Hanya apabila GrabPay ada dalam senarai juruwang untuk sesi ini. Sahkan jumlah dalam dompet dan simpan rujukan yang ditunjukkan dompet atau juruwang. Baki GrabPay tidak menjadikan akaun peribadi sebagai penerima yang sah. Jika saluran tiada, pilih kaedah lain yang disenaraikan atau tunggu." },
+    { q: "Apakah DuitNow?", a: "DuitNow ialah rangkaian pembayaran Malaysia untuk pindahan antara akaun yang mengambil bahagian. Laman awam M2 menamakannya. Juruwang memutuskan sama ada saluran terbuka dan butiran penerima mana yang patut anda luluskan. Jangan salin ID DuitNow daripada mesej tidak rasmi. Halaman ini tidak menerangkan setiap produk DuitNow sebagai tersedia pada akaun anda." },
+    { q: "Mengapa kaedah pembayaran pilihan saya tiada?", a: "Juruwang boleh menunjukkan lebih sedikit saluran daripada empat tanda awam. Senarai yang lebih pendek itulah yang terpakai. Saluran yang tiada bukan sesuatu untuk dibetulkan dengan membayar orang yang menulis kepada anda. Anda boleh log keluar dan masuk semula jika mahu melihat sama ada senarai disegarkan, kemudian gunakan saluran yang benar-benar dipaparkan." },
+    { q: "Apa yang patut saya buat jika tambah nilai masih menunggu?", a: "Buka rekod juruwang dan sejarah dalam bank atau dompet yang anda guna. Simpan rujukan, masa, jumlah dan nama saluran bersama-sama. Menunggu bermakna anda tunggu status itu berubah. Ia tidak bermakna bayaran gagal, dan tidak bermakna anda patut menghantar wang sekali lagi." },
+    { q: "Mengapa akaun pembayaran mesti atas nama saya sendiri?", a: "Tambah nilai dan pengeluaran dijangka bergerak melalui akaun atas nama anda. Dompet rakan boleh kelihatan mudah, kemudian menjadi sebab pengeluaran berhenti seketika kerana nama tidak lagi sepadan. Betulkan destinasi sebelum anda hantar. Halaman ini tidak menambah peraturan pengeluaran lain, dan tidak menjanjikan nama yang sepadan akan dibayar." },
+    { q: "Maklumat apa yang patut saya sediakan apabila menghubungi sokongan?", a: "Tulis masa, jumlah, nama saluran dan rujukan transaksi. Nyatakan sama ada anda sedang menambah nilai atau mengeluarkan, dan petik baris status seperti yang tertulis sekarang. Jangan sertakan kata laluan, kod sekali guna atau nombor kad penuh. Susun nota itu di halaman Hubungi, kemudian hantar di saluran Telegram rasmi." },
+    { q: "Patutkah saya membuat bayaran lain jika transaksi pertama masih menunggu?", a: "Tidak. Bayaran kedua boleh menjadi pindahan kedua. Semak sejarah bank atau dompet untuk melihat sama ada jumlah pertama sudah meninggalkan akaun. Jika status kekal dan anda perlukan seseorang untuk melihatnya, hubungi sokongan rasmi dengan rujukan asal dan jangan ulang bayaran." },
+  ],
+  relatedTitle: "Panduan berkaitan",
+  relatedLead: "Halaman ini duduk di sebelah juruwang. Tiada satu pun menambah yuran, masa pemprosesan, atau saluran yang tidak ditunjukkan oleh senarai yang sudah log masuk.",
+  related: [
+    { href: "/topup-withdrawal-guide", title: "Panduan tambah nilai dan pengeluaran", text: "Penerangan juruwang yang lebih panjang: cara membaca baris status, dan apa yang perlu disimpan apabila wang bergerak.", link: "Baca panduan" },
+    { href: "/faq", title: "Soalan lazim", text: "Cari jawapan yang diterbitkan tentang pendaftaran, log masuk, permainan dan keselamatan akaun, serta juruwang.", link: "Buka soalan lazim" },
+    { href: "/contact-us", title: "Hubungi kami", text: "Susun masa, jumlah, saluran dan rujukan di sini. Seseorang membalas di saluran Telegram rasmi.", link: "Hubungi kami" },
+    { href: "/responsible-gaming", title: "Permainan bertanggungjawab", text: "Putuskan jumlah yang anda mampu rugi sebelum menambah dana akaun. Halaman ini bukan sasaran perbelanjaan.", link: "Baca halaman" },
+  ],
+  ctaTitle: "Perlukan bantuan dengan bayaran?",
+  ctaLead: "Sediakan butiran transaksi anda dan lawati halaman Hubungi untuk menyusun soalan sebelum menggunakan saluran sokongan rasmi.",
+  ctaContact: "Hubungi sokongan",
+  ctaGuide: "Baca panduan tambah nilai dan pengeluaran",
+  alts: {
+    hero: "Kaunter hotel marmar gelap pada waktu malam, telefon menghadap ke bawah, dulang loyang dan satu lampu ambar",
+    ewallet: "Telefon hitam di atas kayu walnut, skrinnya hanya gradien emas tanpa ikon",
+    banking: "Meja gelap dengan komputer riba yang skrinnya kabur berwarna ambar, buku nota tertutup dan pen loyang",
+    tng: "Telefon bercahaya emas di tempat duduk kereta, dilihat melalui tingkap malam yang berhujan",
+    fpx: "Dewan bank gelap yang kosong, kaca berasap dan satu lampu oren",
+    grabpay: "Beg penghantaran hitam yang tertutup dan telefon menghadap ke bawah di bawah lampu kafe oren",
+    duitnow: "Dua kad hitam kosong dan segi empat cahaya hangat yang lembut di atas batu hitam",
+    deposit: "Sampul kosong diletakkan di kaunter gelap di sebelah telefon dengan tepi oren",
+    withdrawal: "Halaman lejar kosong, klip emas dan pencetak dengan jalur kertas kosong",
+    security: "Komputer riba tertutup, mangga loyang dan kunci di atas marmar hitam",
+    trouble: "Jam pasir gelap di sebelah telefon yang menunjukkan satu garisan oren tanpa teks",
+    checklist: "Tujuh token loyang kosong sebaris di atas kulit hitam di sebelah pen mata",
+    guide: "Buku panduan kosong yang terbuka dengan penanda buku loyang di meja gelap",
+    answers: "Tiga folder gelap tertutup dengan tepi emas dan tanpa label",
+    desk: "Dinding petak surat kecil tanpa label yang diterangi satu lampu oren",
+    pause: "Telefon tertutup dan pokok kecil di ambang tingkap senja",
+    cta: "Koridor kaunter gelap yang kosong, berakhir di satu pintu oren",
+  },
+};
+
+export const paymentGuides = { en, zh, ms };

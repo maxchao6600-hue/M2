@@ -1,57 +1,97 @@
 import Image from "next/image";
 import { FaqList } from "@/components/FaqList";
-import { HeroSlider } from "@/components/HeroSlider";
+import { GameCarousel } from "@/components/GameCarousel";
 import { LocaleLink } from "@/components/LocaleLink";
 import type { Dictionary } from "@/content/types";
-import { CATEGORY_IMAGES, GAME_IMAGES, HERO_SLIDES, PAYMENT_LOGOS, PHONE_SCREENS, PROVIDERS } from "@/lib/assets";
+import { CATEGORY_IMAGES, GAME_IMAGES, PAYMENT_LOGOS, PHONE_SCREENS, PROVIDERS } from "@/lib/assets";
 import type { Locale } from "@/lib/site";
 
+const guide = {
+  "zh": {
+    "label": "马来西亚玩家指南",
+    "heading": "在 M2 看懂每一局",
+    "intro": "老虎机看赔付表，真人桌看限额，捕鱼游戏看每发消耗。先了解规则，再决定是否参与。",
+    "compare": "比较游戏规则",
+    "faq": "常见问题",
+    "links": [
+      "登录帮助",
+      "应用下载",
+      "付款方式",
+      "负责任游戏"
+    ]
+  },
+  "en": {
+    "label": "Malaysia player guide",
+    "heading": "Know the rules at M2",
+    "intro": "Check the paytable on a slot, the limits at a live table or the cost of each shot in a fishing game before deciding whether to play.",
+    "compare": "Compare games",
+    "faq": "FAQs",
+    "links": [
+      "Login help",
+      "App download",
+      "Payments",
+      "Responsible gaming"
+    ]
+  },
+  "ms": {
+    "label": "Panduan pemain Malaysia",
+    "heading": "Kenali peraturan di M2",
+    "intro": "Semak jadual bayaran slot, had meja langsung atau kos setiap tembakan dalam permainan memancing sebelum membuat keputusan untuk bermain.",
+    "compare": "Bandingkan permainan",
+    "faq": "Soalan lazim",
+    "links": [
+      "Log masuk",
+      "Muat turun",
+      "Bayaran",
+      "Permainan bertanggungjawab"
+    ]
+  }
+} as const;
+
 export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const slides = dict.home.slides.map((slide, index) => ({
-    ...slide,
-    image: HERO_SLIDES[index].src,
-    alt: HERO_SLIDES[index].alt,
-  }));
+  const hero = guide[locale];
 
   return (
     <>
-      <HeroSlider
-        locale={locale}
-        slides={slides}
-        prevLabel={dict.a11y.prev}
-        nextLabel={dict.a11y.next}
-        gotoLabel={dict.a11y.gotoSlide}
-      />
-
-      <ul className="game-rail flex gap-3 overflow-x-auto border-y border-[rgba(240,193,75,0.16)] bg-black/30 px-4 py-3 text-xs font-semibold tracking-[0.18em] text-gold uppercase">
-        {dict.home.strip.map((item) => (
-          <li key={item} className="shrink-0">
-            {item}
-          </li>
-        ))}
-      </ul>
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
+        <div className="overflow-hidden rounded-[2rem] border border-gold/20 bg-[#190e0a]">
+          <div className="grid items-center bg-[radial-gradient(ellipse_at_76%_60%,#a73c1470,transparent_52%),linear-gradient(120deg,#110f0e,#32170e)] md:grid-cols-[1.15fr_1fr]">
+            <div className="px-6 pt-9 md:py-14 lg:pl-14">
+              <p className="flex items-center gap-3 text-xs font-bold tracking-widest text-gold uppercase">
+                <span className="h-px w-8 bg-gold" />{hero.label}
+              </p>
+              <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-tight font-bold tracking-tight text-cream">
+                M2 <span className="bg-linear-to-b from-[#fff1bf] to-[#ed962e] bg-clip-text text-transparent">Casino</span>
+              </h1>
+              <p className="mt-2 text-xl font-semibold text-cream lg:text-3xl">{hero.heading}</p>
+              <p className="mt-4 max-w-md leading-7 text-muted">{hero.intro}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <LocaleLink locale={locale} href="/blog/reading-the-lobby" className="rounded-full bg-gold-soft px-5 py-3 text-sm font-bold text-ink hover:bg-gold">{hero.compare} <span aria-hidden>→</span></LocaleLink>
+                <LocaleLink locale={locale} href="/faq" className="text-sm font-bold text-cream underline decoration-gold/60 underline-offset-4">{hero.faq}</LocaleLink>
+              </div>
+            </div>
+            <Image src="/images/hero/m2-temple.webp" alt="" width={585} height={634} preload unoptimized
+              className="mx-auto mt-5 w-[72%] max-w-[440px] md:w-[90%]" />
+          </div>
+          <nav aria-label={hero.label} className="grid grid-cols-2 gap-px border-t border-gold/15 bg-gold/10 md:grid-cols-4">
+            {["/login", "/download", "/payment-methods", "/responsible-gaming"].map((href, i) => (
+              <LocaleLink key={href} locale={locale} href={href} className="flex items-center justify-between gap-2 bg-[#1b1511] px-4 py-5 text-sm font-semibold text-cream hover:bg-[#362319] lg:px-7">
+                {hero.links[i]}<span aria-hidden className="text-lg text-gold">↗</span>
+              </LocaleLink>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <SectionHeading title={dict.home.popularTitle} lead={dict.home.popularLead} />
-        <ul className="game-rail mt-8 flex gap-4 overflow-x-auto pb-1">
-          {dict.games.map((game) => (
-            <li key={game.slug} className="surface group w-44 shrink-0 overflow-hidden rounded-3xl">
-              <div className="flex h-56 items-center justify-center bg-[#1a100c]">
-                <Image
-                  src={GAME_IMAGES[game.slug]}
-                  alt={game.name}
-                  width={256}
-                  height={320}
-                  className="h-52 w-auto object-contain transition duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-3">
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-gold uppercase">{game.category}</p>
-                <h3 className="mt-1 font-semibold">{game.name}</h3>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <GameCarousel
+          games={dict.games}
+          images={GAME_IMAGES}
+          label={dict.home.popularTitle}
+          prevLabel={dict.a11y.prev}
+          nextLabel={dict.a11y.next}
+        />
         <LocaleLink locale={locale} href="/popular-games" className="btn-ghost mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold">
           {dict.cta.viewAll}
         </LocaleLink>

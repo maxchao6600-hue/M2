@@ -1,3 +1,9 @@
+import { aboutGuides } from "@/content/about-guides";
+import { faqGuides } from "@/content/faq-guides";
+import { paymentGuides } from "@/content/payment-guides";
+import { responsibleGuides } from "@/content/responsible-guides";
+import { privacyGuides } from "@/content/privacy-guides";
+import { termsGuides } from "@/content/terms-guides";
 import type { Dictionary } from "@/content/types";
 
 const en: Dictionary = {
@@ -105,13 +111,17 @@ const en: Dictionary = {
       "Your details passed the checks in this browser. They were not sent to a server and the password was not saved. Finish opening the account in the official M2 player lobby, and keep a copy of the rules shown there.",
     contactSuccess:
       "Your message is ready. This page does not store it on a server. Send the same note through the official M2 Telegram channel if you need a person to reply.",
-    topics: ["Account access", "Cashier question", "Shareholder or agent", "Something else"],
+    usernameOptional: "Username (optional)",
+    preferredLanguage: "Preferred language",
+    languages: ["English", "Simplified Chinese", "Bahasa Melayu"],
+    contactHint: "Checking these fields stays in this browser. Nothing is sent to a server.",
+    topics: ["Account and login", "Deposit and withdrawal", "Games and lobby", "Promotions", "Agent and partnership", "Technical issue"],
   },
   home: {
     seo: {
-      title: "M2 Casino | Slots, Live Tables and Player Guides in Malaysia",
+      title: "M2 Casino Malaysia | Game Rules, Login and Payments",
       description:
-        "Visit M2 Casino for slots, live tables, fishing games, registration steps, download help, cashier guidance and support in Malaysia.",
+        "Compare slots, live tables and fishing games at M2 Casino Malaysia. Find M2 login help, app download instructions and steps to check a pending payment.",
     },
     slides: [
       {
@@ -138,8 +148,7 @@ const en: Dictionary = {
     ],
     strip: ["Slots", "Live tables", "Fishing", "Jackpots", "Arcade", "Table games"],
     popularTitle: "Popular games in the lobby",
-    popularLead:
-      "Each card uses the promotional artwork published for that title. The signed-in lobby confirms what you can launch today.",
+    popularLead: "Scroll through the games by name and category. Check your lobby for current availability.",
     categoryTitle: "Game categories",
     categoryLead:
       "Start with a category when you know the pace you want. Slots are quick. Live tables follow a dealer. Fishing and arcade games sit in between.",
@@ -1288,31 +1297,17 @@ const en: Dictionary = {
     },
     shareholder: {
       seo: {
-        title: "M2 Casino Shareholder | How an Enquiry Works",
-        description: "Read how an M2 Casino shareholder enquiry works, what to prepare, and why rates are confirmed in conversation rather than published as a fixed card.",
+        title: "M2 Shareholder Partnership | Enquiry Process",
+        description: "Explore the M2 shareholder enquiry process, what to prepare, and why written terms matter. This page does not publish a rate, a return, or an investment figure.",
       },
-      eyebrow: "Tutorial guide",
-      h1: "Shareholder",
-      lead: "A shareholder enquiry is a conversation about introducing play and sharing in the result under a written arrangement. The public page explains the process. It does not publish a rate.",
+      eyebrow: "Partnership",
+      h1: "M2 Shareholder Partnership",
+      lead: "Explore the M2 shareholder enquiry process, partnership expectations and the information required before discussing a formal arrangement.",
       blocks: [
         {
-          heading: "What to prepare",
+          heading: "A conversation, not a rate card",
           paragraphs: [
-            "Bring a short description of who you would introduce, the language you work in, and the city or region you have in mind. You do not need a business plan. You do need a way for the team to reply on the official channel.",
-            "Be ready to talk about how you will explain play to adults only. Introducing minors, or advertising invented bonus figures, will end the conversation.",
-          ],
-        },
-        {
-          heading: "What happens next",
-          paragraphs: [
-            "The team confirms whether a shareholder arrangement is open and which written terms apply. Commission, settlement day and reports are part of that writing. If a number is not in the writing, it is not the deal.",
-            "Keep records of the people you introduce in whatever form the agreement requires. Do not collect copies of their identity documents into a personal chat folder.",
-          ],
-        },
-        {
-          heading: "How this differs from an agent enquiry",
-          paragraphs: [
-            "Players use the two words loosely. On this site, the shareholder page is about a participation enquiry, and the agent page is about operating a small network. If you are unsure which you want, say so in the first message. Read both pages before you write.",
+            "A shareholder enquiry asks whether a written arrangement is open for introducing adult play and sharing in the result. Commission, the settlement day, and the reports you can see belong in that writing.",
           ],
         },
       ],
@@ -1321,36 +1316,116 @@ const en: Dictionary = {
         { href: "/contact-us", label: "Contact" },
         { href: "/terms", label: "Terms" },
       ],
+      guide: {
+        processCta: "Explore Partnership Process",
+        contactCta: "Contact M2",
+        overviewTitle: "What a shareholder enquiry covers",
+        overviewLead: "You are asking whether a written arrangement is open. The public page explains how that conversation starts. It does not publish a rate, a return, or an amount to invest.",
+        overviewAside: "On this site, a shareholder enquiry is about participation. The agent page is about operating a small network. If you are unsure which you want, read both and say so in the first message.",
+        overviewPoints: [
+          { title: "What the enquiry means", text: "It is a request to discuss introducing adult play and sharing in the result under a written arrangement. The reply says whether that arrangement is open." },
+          { title: "How a discussion starts", text: "Write on the official channel and say you read this page. You do not need a business plan. You do need a way for the team to reply." },
+          { title: "Why the writing matters", text: "Commission, the settlement day, and the reports you can see belong in the written terms. A number that is not in that writing is not the arrangement." },
+          { title: "What should be clear", text: "Agree who introduces players, which language you work in, and how records are kept. Do not collect copies of identity documents into a personal chat folder." },
+        ],
+        processTitle: "How the partnership process works",
+        processLead: "Four stages. Nothing on this page replaces the written terms, and the team still decides whether an arrangement is open.",
+        stages: [
+          { title: "Initial enquiry", text: "Introduce your background only if it is real, and describe the cooperation you have in mind. A short note is enough." },
+          { title: "Preliminary discussion", text: "Clarify the city or region, the language, and what you expect to do. The team says whether a shareholder arrangement is open." },
+          { title: "Terms review", text: "Read the written agreement, including responsibilities, reporting, and settlement. If a figure is missing from the writing, it is not the deal." },
+          { title: "Formal confirmation", text: "Continue only after the people involved have read and accepted those written terms." },
+        ],
+        prepareTitle: "What to prepare",
+        prepareLead: "Bring a short description of who you would introduce, the language you work in, and the city or region you have in mind. Do not send passwords, bank codes, or copies of identity documents.",
+        prepare: [
+          { title: "Background and experience", text: "A sentence or two is enough, and only if the experience is real. A long biography is not required." },
+          { title: "Proposed market or region", text: "Name the city or region you have in mind, and the language you will use with players." },
+          { title: "Expected responsibilities", text: "Say how you would explain play to adults only. Introducing minors, or advertising invented bonus figures, ends the conversation." },
+          { title: "Communication arrangements", text: "Use a channel the team can reply on. The official Telegram channel is the public place a person can answer." },
+          { title: "Reporting and settlement", text: "Prepare questions about the report you would see and the settlement day named in the writing. This page does not answer those with a number." },
+          { title: "Supporting information", text: "A short note is the useful attachment. Leave out identity documents, passwords, and bank codes." },
+        ],
+        dutiesTitle: "Responsibilities and the written agreement",
+        dutiesLead: "The useful part of the conversation is deciding who does what, and then keeping that decision in writing. This page does not supply the contract.",
+        dutiesPanelTitle: "Partnership responsibilities",
+        duties: [
+          { title: "Roles", text: "Who introduces players, and who answers ordinary questions about registration, the cashier, and the live promotion." },
+          { title: "Communication", text: "Which official channel you will use, and which language the players prefer." },
+          { title: "Operational expectations", text: "Offers are quoted from the live lobby. Invented bonus figures, guaranteed times, and licence claims end the conversation." },
+          { title: "Reporting arrangements", text: "Keep records of the people you introduce in the form the agreement requires. A personal chat folder of identity documents is not that form." },
+        ],
+        writingPanelTitle: "Written agreement",
+        writing: [
+          { title: "Agreed terms", text: "The writing is the arrangement. A rate spoken in a group chat is not." },
+          { title: "Settlement arrangements", text: "The settlement day is named in the writing. This page does not publish one." },
+          { title: "Relevant timelines", text: "Any timeline belongs in the same writing. This page does not add a day count." },
+          { title: "Each party's work", text: "The writing lists what each side does, including how records are kept." },
+          { title: "When something is unclear", text: "Ask before you accept. A later chat message does not change the writing unless the writing itself changes." },
+        ],
+        writingNote: "All arrangements must be confirmed in writing. If a number is not in that writing, it is not the deal.",
+        termsTitle: "Why written terms matter",
+        termsLead: "A clear page is not a contract. The points below are the reasons to read the writing before you agree. They are not a list of benefits, and they are not a forecast.",
+        termsPoints: [
+          { title: "Clear responsibilities", text: "Each side can point to the work it accepted, instead of remembering a conversation." },
+          { title: "Transparent communication", text: "Questions go through the official channel, with the page you read named in the first message." },
+          { title: "Defined settlement", text: "Settlement is whatever the writing names. This website does not add a percentage." },
+          { title: "Documented expectations", text: "Reports, records, and advertising rules sit in the same place as the rest of the arrangement." },
+          { title: "Official confirmation", text: "Proceed only after the people involved have reviewed and accepted the written terms." },
+        ],
+        checkTitle: "Enquiry checklist",
+        checkLead: "Tick these on this device as you get ready. The ticks are not sent anywhere, and they do not open an arrangement.",
+        checks: [
+          { title: "Prepare a short introduction", text: "Who you would introduce, in a few sentences. No business plan." },
+          { title: "Identify your intended market", text: "The city or region, and the language you work in." },
+          { title: "Clarify your proposed role", text: "How you would explain play to adults only." },
+          { title: "Prepare relevant questions", text: "Ask about the report, the settlement day, and the advertising rules. Expect the answers in writing, not on this page." },
+          { title: "Review all written arrangements", text: "Read the responsibilities, the records, and the settlement before you accept." },
+          { title: "Use official channels", text: "Write through the contact page and the official Telegram channel. Do not send passwords or bank codes." },
+        ],
+        faqTitle: "Partnership questions",
+        faqLead: "These answers match what this website can say. A different rule in a written agreement is the rule that applies.",
+        faqs: [
+          { q: "What is a shareholder enquiry?", a: "It is a conversation about introducing adult play and sharing in the result under a written arrangement. This page explains the process. It does not publish a rate." },
+          { q: "What information should I prepare?", a: "A short description of who you would introduce, the language you work in, and the city or region you have in mind. You do not need a business plan. Do not send identity documents, passwords, or bank codes." },
+          { q: "How does the initial discussion work?", a: "You write on the official channel, say you read this page, and describe the cooperation you have in mind. The team confirms whether a shareholder arrangement is open and which written terms apply." },
+          { q: "Are shareholder terms published on this website?", a: "No. Commission, the settlement day, and the reports you can see belong in the written agreement. If a number is not in that writing, it is not the deal." },
+          { q: "Where can I ask about a partnership?", a: "Use the Contact page to organise the question, then send it on the official Telegram channel. This page does not publish a phone number." },
+          { q: "Why should I review written terms before agreeing?", a: "The writing is where responsibilities, records, reporting, and settlement are named. A spoken figure, or a figure missing from the writing, is not the arrangement." },
+        ],
+        relatedTitle: "Read the neighbouring pages",
+        relatedLead: "These three pages sit next to the enquiry. None of them publishes a shareholder rate.",
+        related: [
+          { href: "/agent", title: "Agent", text: "The agent page is about operating a small network. Read it if you are not sure which conversation you want.", link: "Read more" },
+          { href: "/contact-us", title: "Contact us", text: "Organise the question here, then use the official Telegram channel. Do not include passwords or bank codes.", link: "Read more" },
+          { href: "/terms", title: "Terms and conditions", text: "The public terms explain this website. A shareholder arrangement is a separate piece of writing.", link: "Read more" },
+        ],
+        alts: {
+          hero: "Two pairs of hands at a dark wood table with blank pages, a closed folder, and a gold lamp",
+          meeting: "An empty dark meeting table with notebooks, gold pens, and cups",
+          process: "Four blank black folders in a row, the last one with an orange tab",
+          prepare: "A blank notebook, a gold pen, and an unmarked folded map on a dark desk",
+          agreement: "A closed dark leather folder with a plain gold seal and a fountain pen",
+          reporting: "Blank pages, a face-down phone, and a small gold lamp on a dark desk",
+          agent: "Two empty leather chairs facing a small table in a quiet dark lounge",
+          contact: "A brass bell, a closed notebook, and a warm lamp on dark wood",
+          terms: "A stack of blank paper held by a plain gold clip",
+        },
+      },
     },
     agent: {
       seo: {
-        title: "M2 Casino Agent | Onboarding Without a Public Rate Card",
-        description: "See how M2 Casino discusses agent onboarding, which details to prepare, and why commission figures are confirmed privately in writing.",
+        title: "M2 Agent Partnership | Enquiry Without a Public Rate",
+        description: "See how an M2 agent enquiry works: introducing players, cashier help, and written settlement. This page does not publish a commission rate.",
       },
-      eyebrow: "Tutorial guide",
-      h1: "Agent",
+      eyebrow: "Partnership",
+      h1: "M2 Agent Partnership",
       lead: "Agents introduce players and help them with ordinary questions. Settlement terms are agreed in writing. This page will not invent a commission percentage.",
       blocks: [
         {
           heading: "The work itself",
           paragraphs: [
-            "An agent explains how to register, how to find the cashier, and how to read a promotion. An agent does not take a player's password, does not receive a player's bank code, and does not promise a result on a game.",
-            "Language matters. M2 publishes guides in English, Simplified Chinese and Bahasa Melayu. Say which language your players prefer so the right links are easy to share.",
-          ],
-        },
-        {
-          heading: "Onboarding conversation",
-          paragraphs: [
-            "Contact the team on the official Telegram channel and state that you want to ask about an agent arrangement. Mention your experience only if it is real. The reply will say whether onboarding is open.",
-            "Ask for the settlement schedule, the report you will be able to see, and the rules about advertising. Those three answers tell you more than a single rate shouted in a group.",
-          ],
-          bullets: ["No player passwords", "Adults only", "Offers quoted from the lobby", "Settlement in writing"],
-        },
-        {
-          heading: "Advertising discipline",
-          paragraphs: [
-            "Use the wording on the live promotion. Do not draw a new bonus figure, a guaranteed withdrawal time, or a licence claim. Those are the mistakes that confuse players and end agreements.",
-            "If a player has a cashier problem, teach them the reference-number habit from the Topup Withdrawal Guide instead of paying them from your own wallet.",
+            "An agent explains how to register, how to find the cashier, and how to read a promotion. An agent does not take a player's password, a bank code, or promise a result on a game.",
           ],
         },
       ],
@@ -1359,66 +1434,181 @@ const en: Dictionary = {
         { href: "/promotion", label: "Promotions" },
         { href: "/contact-us", label: "Contact" },
       ],
+      guide: {
+        contactCta: "Contact partnership team",
+        shareholderCta: "Read shareholder information",
+        overviewTitle: "What the partnership covers",
+        overviewLead: "Three kinds of work. None of them includes a published rate, a promised win, or access to a player's password.",
+        overview: [
+          { title: "Player introduction", text: "Explain registration to adults, in the language they prefer. M2 publishes guides in English, Simplified Chinese and Bahasa Melayu. Introducing minors ends the conversation." },
+          { title: "Customer assistance", text: "Show people the cashier, the live promotion, and the reference-number habit. If a player has a cashier problem, do not pay them from your own wallet." },
+          { title: "Partnership communication", text: "Write on the official Telegram channel and say you read this page. Mention experience only if it is real. Say which language your players prefer." },
+        ],
+        processTitle: "How the partnership works",
+        processLead: "Four stages. The team still decides whether onboarding is open. This page is not an application form and it does not open an arrangement by itself.",
+        stages: [
+          { title: "Initial enquiry", text: "Describe the cooperation you have in mind and the language you work in. A short note is enough. You do not need a business plan." },
+          { title: "Application review", text: "The team reads what you sent and says whether onboarding is open. A reply is not a rate, and it is not a promise that an arrangement exists." },
+          { title: "Written agreement", text: "Settlement, the report you can see, and the advertising rules belong in the writing. A number that is not in that writing is not the deal." },
+          { title: "Ongoing communication", text: "Keep using the official channel. Quote offers from the live lobby. A later chat message does not change the writing unless the writing itself changes." },
+        ],
+        dutiesTitle: "Agent responsibilities",
+        dutiesLead: "The useful work is explanation. The account, the cashier, and the result of a game stay with the player and the lobby.",
+        duties: [
+          { title: "Registration", text: "Help an adult understand the username, the 8-character password, the mobile number, and the age confirmation. You do not create the lobby account for them on this website." },
+          { title: "Cashier navigation", text: "Point people to the signed-in cashier. The channel list there is the one that applies. This page does not add a payment method." },
+          { title: "Official promotions and guides", text: "Share the wording on the live promotion and the guides on this site. Do not draw a new bonus figure, a guaranteed withdrawal time, or a licence claim." },
+          { title: "Account information", text: "Never ask for a password, a one-time bank code, or a full card number. Do not collect identity documents into a personal chat folder." },
+          { title: "Official communication", text: "Use the Contact page to organise the question, then the official Telegram channel. Public social accounts are for updates, not for private account details." },
+        ],
+        standardsTitle: "Partnership standards",
+        standardsLead: "These are the boundaries of a conversation. They are not a list of benefits, and they are not a forecast.",
+        standards: [
+          { title: "Transparent written arrangements", text: "Commission, the settlement day, and the reports you can see are named in the writing. If they are not written, they are not the arrangement." },
+          { title: "No invented commission figures", text: "This page will not publish a percentage. A rate shouted in a group is not more reliable than the writing." },
+          { title: "No guaranteed gaming outcomes", text: "An agent does not promise a result on a game. Offers are quoted from the lobby." },
+          { title: "No password or banking-code collection", text: "A player who is asked for a password or a bank code should stop and use the official channel instead." },
+          { title: "Responsible communication", text: "Adults only. If you are unsure whether you want an agent conversation or a shareholder conversation, say so in the first message." },
+        ],
+        faqTitle: "Agent questions",
+        faqLead: "Short answers that match this page. A different rule in a written agreement is the rule that applies.",
+        faqs: [
+          { q: "What does an agent do?", a: "An agent introduces players and explains registration, the cashier, and how to read a promotion. An agent does not take a password, a bank code, or promise a game result." },
+          { q: "How do I start an enquiry?", a: "Read this page, organise the question on the Contact page, and send it on the official Telegram channel. Mention experience only if it is real." },
+          { q: "Are commission rates on this website?", a: "No. Settlement terms are agreed in writing. A number that is not in that writing is not the arrangement." },
+          { q: "How is this different from a shareholder enquiry?", a: "The agent page is about operating a small network. The shareholder page is about a participation enquiry. Read both if you are unsure, and say so in the first message." },
+          { q: "What if a player has a cashier problem?", a: "Teach them to keep the reference and contact support with the time, amount, channel and reference. Do not pay them from your own wallet." },
+        ],
+        ctaTitle: "Ask about an agent arrangement",
+        ctaLead: "The Contact page helps you organise the note. It does not store the message. A person can reply on the official Telegram channel.",
+        ctaButton: "Contact us",
+        alts: {
+          hero: "Two black leather chairs and a brass lamp around a round walnut table in a dark meeting room",
+          introduction: "A closed guest book and a brass bell on a dark wood reception ledge, with an empty leather chair",
+          assistance: "A dark help counter with a turned-away monitor, a blank notepad, and an orange desk lamp",
+          partnership: "Two black headsets on an oak stand beside a small plant",
+          enquiry: "A blank cream sheet, a black fountain pen, and a linen envelope on dark green leather",
+          review: "Hands holding a stack of blank cream pages under warm light",
+          agreement: "Blank document pages held by a brass clip on black marble",
+          ongoing: "A glass of water and an empty chair beside a night window",
+          registration: "A clipboard with a blank lined form and an orange pencil on a black desk",
+          cashier: "A closed black wallet, a dark payment terminal, and a phone lying face down",
+          promotion: "A blank poster board, gold scissors, orange tape, and a roll of paper",
+          security: "A closed black laptop and a brass key on a slate tray",
+          communication: "A black headset on an oak stand, with a warm lamp behind it",
+          standards: "A black portfolio on a gold-lit marble console",
+          cta: "A long empty boardroom table leading toward a single orange light",
+        },
+      },
     },
     contact: {
       seo: {
-        title: "Contact M2 Casino | Telegram and Official Channels",
-        description: "Contact M2 Casino through the official Telegram channel and the brand's public social accounts. Use the form to organise your question first.",
+        title: "Contact M2 Support | Telegram and Official Channels",
+        description: "Organise an M2 question, then send it on the official Telegram channel. See which details to prepare, and what never to send.",
       },
       eyebrow: "Support",
-      h1: "Contact us",
+      h1: "Contact M2 support",
       lead: "The official Telegram channel is the place a person can reply. The form on this page helps you organise the question. It does not store the message on a server.",
       blocks: [
         {
           heading: "What to include",
           paragraphs: [
-            "For a cashier issue, send the time, amount, channel and reference. For login, send the username and the time of the attempt, not the password. For shareholder or agent questions, say which page you read.",
-            "Social accounts are for public updates. They are listed below as they are published by M2: Facebook, X, Instagram, Threads, Telegram, YouTube and Reddit.",
-          ],
-        },
-        {
-          heading: "What not to send",
-          paragraphs: [
-            "Do not send passwords, one-time bank codes, or full card numbers. Do not send identity documents into a public comment thread. If a check is required, the lobby will open a proper path for it.",
+            "For a cashier issue, send the time, amount, channel and reference. For login, send the username and the time of the attempt, not the password.",
           ],
         },
       ],
       related: [
         { href: "/faq", label: "FAQ" },
         { href: "/topup-withdrawal-guide", label: "Cashier guide" },
-        { href: "/login", label: "Login" },
+        { href: "/payment-methods", label: "Payment methods" },
       ],
+      guide: {
+        formCta: "Go to the form",
+        channelsTitle: "Official channels",
+        channelsLead: "These are the accounts published by M2. Telegram is where a person can reply. The others are public updates, not a private support desk.",
+        replyLabel: "A person can reply",
+        publicLabel: "Public updates",
+        categoriesTitle: "What to prepare",
+        categoriesLead: "Match the note to the question. Leave out passwords, one-time codes, and full card numbers.",
+        categories: [
+          { title: "Account and login", text: "Send the username and the time of the attempt. Do not send the password." },
+          { title: "Deposit and withdrawal", text: "Send the time, amount, channel and reference. Do not start a second payment for the same request." },
+          { title: "Games and lobby", text: "Name the page you were on and what the tile did. The signed-in lobby decides what your account can launch." },
+          { title: "Promotions", text: "Quote the live offer. This website describes the published banners and does not add a new figure." },
+          { title: "Agent and partnership", text: "Say whether you read the Agent page or the Shareholder page, and which language you work in." },
+          { title: "Technical issues", text: "Name the browser, the page, and whether a reload changed anything. Confirm the address before you allow scripts for one tab." },
+        ],
+        formTitle: "Organise the message",
+        securityTitle: "Before you send anything",
+        securityLead: "A useful note is specific. It is also incomplete on purpose: the secret parts of an account stay off this form and out of a public comment.",
+        security: [
+          { title: "Never send passwords", text: "Support does not need the password to find a username or a cashier reference." },
+          { title: "Never send a one-time code", text: "Bank and wallet codes stay on the bank or wallet screen." },
+          { title: "Never share a full card number", text: "A reference, a time, an amount and a channel are the useful facts." },
+          { title: "Use the verified channels", text: "Send the finished note on the official Telegram channel. Do not treat a public comment thread as a private desk." },
+        ],
+        processTitle: "How a question moves",
+        processLead: "Three steps. None of them stores the message on this website.",
+        steps: [
+          { title: "Prepare the details", text: "Pick the category and write the facts that belong to it. Leave the password and the bank code out." },
+          { title: "Use an official channel", text: "The form checks the fields in this browser. Copy the same note to the official Telegram channel if you need a person to reply." },
+          { title: "Keep the reference", text: "For a cashier question, keep the reference until the status changes. This page does not create a ticket number." },
+        ],
+        relatedTitle: "Guides that answer the next question",
+        relatedLead: "These pages explain the cashier and the published payment marks. The signed-in list still decides which channel is open.",
+        related: [
+          { href: "/faq", title: "FAQ", text: "Search the questions on registration, cashier, games, promotions and partnership.", link: "Read more" },
+          { href: "/topup-withdrawal-guide", title: "Top up and withdrawal", text: "The checks for a listed channel, a reference, and a destination in your own name.", link: "Read more" },
+          { href: "/payment-methods", title: "Payment methods", text: "Touch 'n Go, FPX, GrabPay and DuitNow, and why a missing channel is not a reason to pay a person.", link: "Read more" },
+        ],
+        alts: {
+          hero: "A dark support office with two leather chairs, an orange lamp, and a turned-away monitor",
+          channels: "Two black phones on dark wood, one face down and one with a blank screen",
+          telegram: "A headset with a microphone and a blank tablet against a wood panel",
+          account: "An open laptop with a black screen and a small key on dark leather",
+          deposit: "A receipt printer with blank paper, a closed card sleeve, and a pen",
+          games: "An empty lounge chair facing a large screen that shows only an amber glow",
+          promotion: "Three blank boards, an orange ribbon, and a brass ruler",
+          partnership: "A dark corridor with an open portfolio on a wall ledge",
+          technical: "A side view of a laptop, a coiled cable, and a small screwdriver",
+          security: "A closed laptop and a brass key on a stone block beside a dark curtain",
+          form: "A blank notepad and an orange pencil on a dark desk",
+          cta: "A long black counter and a row of stools leading toward an orange light",
+          faq: "Three blank books on a dark wood shelf",
+          cashier: "A stack of blank index cards and a brass clip on black marble",
+          payments: "Four blank cards standing in a row, with their faces turned away",
+        },
+      },
     },
     faq: {
       seo: {
-        title: "M2 Casino FAQ | Login, Cashier, Games and Account Help",
-        description: "Answers to common M2 Casino questions about login, registration, top ups, withdrawals, mobile play, promotions and slowing down.",
+        title: "M2 Help Centre | Registration, Cashier, Games and Support",
+        description: "Search M2 answers on registration, login, deposits, withdrawals, games, promotions, partnership and account safety. The lobby wins if it disagrees.",
       },
-      eyebrow: "Help",
+      eyebrow: "M2 Knowledge Center",
       h1: "Frequently asked questions",
-      lead: "These answers match the guides on this website. If the player lobby shows a different cashier rule, follow the lobby and ask support with your reference number.",
+      lead: "Search the published answers on registration, sign-in, the cashier, games, promotions, partnership and account safety. If the player lobby shows a different rule, follow the lobby and ask with your reference.",
       blocks: [
         {
           heading: "Still stuck",
-          paragraphs: [
-            "Use the contact page to shape the message, then send it on the official Telegram channel. Include the facts a person needs and leave out passwords and bank codes.",
-          ],
+          paragraphs: ["Use the contact page to shape the message, then send it on the official Telegram channel."],
         },
       ],
       related: [
         { href: "/contact-us", label: "Contact" },
         { href: "/topup-withdrawal-guide", label: "Cashier guide" },
-        { href: "/blog", label: "Blog" },
+        { href: "/payment-methods", label: "Payment methods" },
       ],
+      guide: faqGuides.en,
     },
     payments: {
       seo: {
-        title: "M2 Casino Payment Methods | Touch 'n Go, FPX, GrabPay and DuitNow",
-        description: "See the payment marks published on the public M2 site: Touch 'n Go, FPX, GrabPay and DuitNow, plus the cashier checks to make before you approve a transfer.",
+        title: "Payment Methods Malaysia | Touch 'n Go, FPX, GrabPay & DuitNow",
+        description: "Explore Touch 'n Go eWallet, FPX, GrabPay and DuitNow payment information, cashier guidance, transaction checks and payment security advice on M2.",
       },
-      eyebrow: "Cashier",
-      h1: "Payment methods",
-      lead: "These are categories, not a promise that every channel is open on every account. The cashier list inside your login is the list that applies to you.",
+      eyebrow: "Malaysia payment guide",
+      h1: "Payment Methods in Malaysia",
+      lead: "Understanding the available payment channels helps you make informed decisions when using the M2 cashier.",
       blocks: [
         {
           heading: "Choosing a channel",
@@ -1439,15 +1629,16 @@ const en: Dictionary = {
         { href: "/faq", label: "FAQ" },
         { href: "/contact-us", label: "Contact" },
       ],
+      guide: paymentGuides.en,
     },
     about: {
       seo: {
-        title: "About M2 Casino | A Malaysia-Focused Player Guide",
-        description: "Learn what M2 Casino publishes on this website: lobby guides, account help and brand information for players in Malaysia, in three languages.",
+        title: "About M2 Casino | Online Entertainment and Player Guides",
+        description: "Discover M2, a Malaysia-focused online entertainment information platform featuring slots, live casino, fishing games, promotions, payment guides and player resources.",
       },
-      eyebrow: "The brand",
+      eyebrow: "About M2",
       h1: "About M2 Casino",
-      lead: "M2 is an entertainment brand for players who want slots, live tables and fishing games explained in plain language. This website is the guide. The player lobby is where sessions happen.",
+      lead: "M2 is a Malaysia-focused online entertainment information platform covering slots, live casino, fishing games, promotions, payment guides and player account information.",
       blocks: [
         {
           heading: "What you will find here",
@@ -1475,15 +1666,16 @@ const en: Dictionary = {
         { href: "/contact-us", label: "Contact" },
         { href: "/blog", label: "Blog" },
       ],
+      guide: aboutGuides.en,
     },
     responsible: {
       seo: {
-        title: "Responsible Gaming at M2 Casino | Limits and When to Stop",
-        description: "Practical responsible gaming steps for M2 Casino players: session limits, signs to stop, and how to pause an account without invented guarantees.",
+        title: "Responsible Gaming | Safe Entertainment and Personal Limits | M2",
+        description: "Learn about responsible gaming, personal limits, warning signs, healthy entertainment habits and where to find support through M2.",
       },
-      eyebrow: "Play safely",
-      h1: "Responsible gaming",
-      lead: "Casino games are entertainment with a cost. Set the cost before you start. Leave when the time or the money you chose is gone.",
+      eyebrow: "Play responsibly",
+      h1: "Responsible Gaming",
+      lead: "Gaming should remain an optional form of entertainment, never a way to solve financial problems or recover losses. Understanding your limits and recognising unhealthy patterns can help protect your wellbeing.",
       blocks: [
         {
           heading: "Rules that keep a session ordinary",
@@ -1513,15 +1705,16 @@ const en: Dictionary = {
         { href: "/faq", label: "FAQ" },
         { href: "/contact-us", label: "Contact" },
       ],
+      guide: responsibleGuides.en,
     },
     privacy: {
       seo: {
-        title: "M2 Casino Privacy Policy | What This Website Handles",
-        description: "Read how the M2 Casino website treats page visits, language choice and the forms that stay in your browser instead of a stored account.",
+        title: "Privacy Policy | M2 Data Protection and User Privacy",
+        description: "Read the M2 Privacy Policy to understand how website information, browser technologies, external services and privacy requests are handled.",
       },
-      eyebrow: "Policy",
-      h1: "Privacy policy",
-      lead: "This policy describes this website. The player lobby can show a separate notice when you open an account. If the two differ on account data, the lobby notice is the one to follow for that account.",
+      eyebrow: "Privacy and data protection",
+      h1: "Privacy Policy",
+      lead: "This Privacy Policy explains how the M2 website handles information when you browse our pages, use website features or contact us. We aim to explain our practices clearly so you understand what information is involved and how it is handled.",
       blocks: [
         {
           heading: "What this website processes",
@@ -1549,15 +1742,18 @@ const en: Dictionary = {
         { href: "/contact-us", label: "Contact" },
         { href: "/register", label: "Register" },
       ],
+      guide: privacyGuides.en,
     },
     terms: {
       seo: {
-        title: "M2 Casino Terms & Conditions | Using This Website",
-        description: "Terms for using the M2 Casino website: age, offers, cashier rules, acceptable use and how lobby terms relate to these pages.",
+        title: "Terms & Conditions | M2 Website Usage and Legal Information",
+        description:
+          "Read the M2 Terms & Conditions covering website access, user responsibilities, promotional information, payment guidance, third-party services and responsible gaming.",
       },
-      eyebrow: "Policy",
-      h1: "Terms and conditions",
-      lead: "These terms cover the use of this website. Wagers, bonuses and withdrawals are governed by the rules presented in the player lobby when you open or use an account.",
+      eyebrow: "Legal information",
+      h1: "Terms & Conditions",
+      lead: "These Terms & Conditions explain the rules for accessing and using the M2 website. They clarify the responsibilities of visitors, the scope of our informational content and the distinction between this website and separate third-party gaming services.",
+      guide: termsGuides.en,
       blocks: [
         {
           heading: "Who may use the site",

@@ -234,48 +234,78 @@ export function RegisterForm({ forms, locale, title }: { forms: Forms; locale: L
   );
 }
 
-export function ContactForm({ forms }: { forms: Forms }) {
+export function ContactForm({ forms, title }: { forms: Forms; title?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const [pending, setPending] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const data = new FormData(event.currentTarget);
     const next: Record<string, string> = {};
     if (!String(data.get("name") ?? "").trim()) next.name = forms.required;
     if (!String(data.get("contact") ?? "").trim()) next.contact = forms.required;
     if (!String(data.get("message") ?? "").trim()) next.message = forms.required;
     setErrors(next);
-    if (Object.keys(next).length === 0) setDone(true);
+    if (Object.keys(next).length > 0) return;
+    setPending(true);
+    window.setTimeout(() => {
+      setPending(false);
+      setDone(true);
+    }, 350);
   }
 
-  if (done) return <Success text={forms.contactSuccess} />;
+  if (done) {
+    return (
+      <div className="rounded-[1.6rem] border border-gold/30 bg-[#100c0a] p-6 text-sm leading-7 text-cream" role="status">
+        {forms.contactSuccess}
+      </div>
+    );
+  }
 
   return (
-    <form onSubmit={onSubmit} className="surface grid gap-4 rounded-3xl p-5 sm:p-6" noValidate>
-      <Field label={forms.name} name="name" error={errors.name} autoComplete="name" />
-      <Field label={forms.contactDetail} name="contact" error={errors.contact} autoComplete="email" />
-      <label className="grid gap-1 text-sm">
+    <form onSubmit={onSubmit} className="grid gap-5 rounded-[1.6rem] border border-gold/30 bg-[#100c0a] p-5 sm:p-7" noValidate>
+      {title ? <h2 className="font-display text-2xl text-cream">{title}</h2> : null}
+      <Field id="contact-name" label={forms.name} name="name" error={errors.name} autoComplete="name" />
+      <Field id="contact-username" label={forms.usernameOptional} name="username" autoComplete="username" />
+      <Field id="contact-detail" label={forms.contactDetail} name="contact" error={errors.contact} autoComplete="email" />
+      <label className="grid gap-1 text-sm" htmlFor="contact-topic">
         <span className="font-medium text-cream">{forms.topic}</span>
-        <select name="topic" className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream" defaultValue={forms.topics[0]}>
+        <select id="contact-topic" name="topic" className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.topics[0]}>
           {forms.topics.map((topic) => (
             <option key={topic}>{topic}</option>
           ))}
         </select>
       </label>
-      <label className="grid gap-1 text-sm">
+      <label className="grid gap-1 text-sm" htmlFor="contact-language">
+        <span className="font-medium text-cream">{forms.preferredLanguage}</span>
+        <select id="contact-language" name="language" className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40" defaultValue={forms.languages[0]}>
+          {forms.languages.map((language) => (
+            <option key={language}>{language}</option>
+          ))}
+        </select>
+      </label>
+      <label className="grid gap-1 text-sm" htmlFor="contact-message">
         <span className="font-medium text-cream">{forms.message}</span>
         <textarea
+          id="contact-message"
           name="message"
           rows={5}
-          className="rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream"
+          className="min-h-32 rounded-xl border border-white/10 bg-[#120e0c] px-3 py-3 text-cream outline-none focus:border-gold focus:ring-1 focus:ring-gold/40"
           aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
         />
-        {errors.message ? <span className="text-xs text-orange">{errors.message}</span> : null}
+        {errors.message ? (
+          <span id="contact-message-error" className="text-xs text-orange">
+            {errors.message}
+          </span>
+        ) : null}
       </label>
-      <button type="submit" className="btn-primary rounded-full px-5 py-3 text-sm font-semibold">
-        {forms.submitContact}
+      <button type="submit" className="btn-primary w-full rounded-full px-5 py-3.5 text-sm font-semibold disabled:opacity-70 sm:w-auto" disabled={pending}>
+        {pending ? forms.checking : forms.submitContact}
       </button>
+      <p className="text-xs leading-5 text-muted">{forms.contactHint}</p>
     </form>
   );
 }
